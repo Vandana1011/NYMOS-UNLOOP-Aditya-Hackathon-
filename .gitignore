@@ -39,3 +39,5 @@ wallet/
 *.sso
 cwallet.sso
 ewallet.p12
+
+datasets/evidence_records.json
