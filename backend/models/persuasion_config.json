@@ -1,0 +1,52 @@
+{
+    "technique_weights": {
+        "urgency": 15,
+        "scarcity": 15,
+        "fomo": 15,
+        "social_proof": 10,
+        "emotional_appeal": 15,
+        "fake_discount": 30
+    },
+    "trigger_patterns": {
+        "urgency": [
+            "\\bhurry\\b",
+            "\\blimited (?:time|period)\\b",
+            "\\b(?:offer|sale) ends\\b",
+            "\\btoday only\\b",
+            "\\blast chance\\b",
+            "\\bexpires soon\\b",
+            "\\bflash sale\\b"
+        ],
+        "scarcity": [
+            "\\bonly \\d+ (?:items? |copies |units? )?left\\b",
+            "\\blimited stock\\b",
+            "\\bwhile stocks? lasts?\\b",
+            "\\bfew left\\b",
+            "\\blast one available\\b",
+            "\\blimited quantities\\b"
+        ],
+        "fomo": [
+            "\\bdon['\u2019]t miss(?: out)?\\b",
+            "\\bmiss this chance\\b",
+            "\\bbefore it['\u2019]s too late\\b"
+        ],
+        "social_proof": [
+            "\\btrusted by\\b",
+            "\\bbest[\\s-]?sellers?\\b",
+            "\\btop[\\s-]?rated\\b",
+            "\\b\\d[\\d,]* customers bought\\b"
+        ],
+        "emotional_appeal": [
+            "\\byou deserve\\b",
+            "\\bshow your love\\b",
+            "\\bmake memories\\b",
+            "\\bmake your dreams come true\\b"
+        ]
+    },
+    "pause_threshold": 70,
+    "trained_techniques": [
+        "urgency",
+        "scarcity"
+    ],
+    "evaluation_status": "preliminary"
+}
