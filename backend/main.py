@@ -4,6 +4,7 @@ from fastapi.security import HTTPBearer
 
 from backend.config import settings
 from backend.routes.auth import router as auth_router
+from backend.routes.diary import router as diary_router
 from backend.routes.investigations import router as investigations_router
 from backend.security.dependencies import get_current_user
 
@@ -14,6 +15,7 @@ app = FastAPI(
 )
 
 app.include_router(auth_router)
+app.include_router(diary_router)
 app.include_router(investigations_router)
 
 @app.get("/")
