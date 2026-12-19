@@ -1,0 +1,263 @@
+
+.investigate-page {
+  min-height: 100vh;
+  background: #f8f4ee;
+  padding: 55px 20px 70px;
+  box-sizing: border-box;
+  color: #251c21;
+}
+
+.investigate-container {
+  max-width: 760px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 42px;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(104, 19, 50, 0.07);
+}
+
+.investigate-eyebrow {
+  display: block;
+  color: #681332;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.investigate-container h1 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  color: #681332;
+  margin: 0 0 12px;
+}
+
+.investigate-description {
+  color: #766970;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+/* Input method tabs */
+
+.investigate-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  padding: 5px;
+  background: #f6f0f1;
+  border-radius: 12px;
+}
+
+.investigate-tabs button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #766970;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.investigate-tabs button:hover {
+  background: #f0e3e7;
+  color: #681332;
+}
+
+.investigate-tabs button.active {
+  background: #681332;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(104, 19, 50, 0.15);
+}
+
+/* Link and text inputs */
+
+.investigate-input-area {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.investigate-input-area label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #251c21;
+}
+
+.investigate-input-area input,
+.investigate-input-area textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  border: 1px solid #e5d8dd;
+  border-radius: 10px;
+  background: #fdfbfa;
+  color: #251c21;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.investigate-input-area input:focus,
+.investigate-input-area textarea:focus {
+  border-color: #b85c7c;
+  box-shadow: 0 0 0 3px rgba(184, 92, 124, 0.12);
+}
+
+.investigate-input-area textarea {
+  resize: vertical;
+  min-height: 170px;
+}
+
+/* Screenshot upload */
+
+.investigate-upload-area {
+  min-height: 220px;
+  border: 2px dashed #c99aaa;
+  border-radius: 14px;
+  background: #fdf9fa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.investigate-upload-area > svg {
+  color: #a34e70;
+  margin-bottom: 12px;
+}
+
+.investigate-upload-area h3 {
+  color: #251c21;
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.investigate-upload-area p {
+  color: #766970;
+  font-size: 14px;
+  margin: 5px 0 15px;
+}
+
+.investigate-upload-area input {
+  display: none;
+}
+
+.investigate-file-label {
+  display: inline-block;
+  background: #681332;
+  color: #ffffff;
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.investigate-file-label:hover {
+  background: #842047;
+}
+
+.investigate-upload-area small {
+  color: #91858b;
+  font-size: 12px;
+  margin-top: 14px;
+}
+
+.investigate-upload-area .investigate-file-name {
+  color: #681332;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Privacy and scan button */
+
+.investigate-privacy {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #766970;
+  font-size: 13px;
+  margin: 22px 0;
+}
+
+.investigate-privacy svg {
+  color: #681332;
+  flex-shrink: 0;
+}
+
+.investigate-scan-button {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 10px;
+  background: #681332;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.investigate-scan-button:hover {
+  background: #842047;
+  transform: translateY(-1px);
+}
+
+.investigate-error {
+  color: #b42318;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.investigate-demo-note {
+  text-align: center;
+  color: #91858b;
+  font-size: 12px;
+  margin: 18px 0 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+  .investigate-page {
+    padding: 25px 14px 45px;
+  }
+
+  .investigate-container {
+    padding: 26px 20px;
+  }
+
+  .investigate-container h1 {
+    font-size: 29px;
+  }
+
+  .investigate-tabs {
+    gap: 5px;
+  }
+
+  .investigate-tabs button {
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px 5px;
+    font-size: 12px;
+  }
+
+  .investigate-upload-area {
+    padding: 20px 12px;
+  }
+}

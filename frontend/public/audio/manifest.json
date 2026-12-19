@@ -1,0 +1,42 @@
+{
+  "skincare": {
+    "en-IN": {
+      "text": "Let's understand this offer together. Take a moment to review the offer before deciding. Time-limited offers may create pressure to decide quickly. Limited stock messages may create a sense of urgency. You may feel that you are missing an opportunity. Popularity does not necessarily establish product quality. Emotional messages may influence purchasing decisions. The verified price comparison indicates an inflated reference price. Some claims still need verification. The final decision is yours.",
+      "audio_url": "/audio/skincare-en-IN.mp3",
+      "intervention_required": true,
+      "voice": "en-IN-NeerjaNeural"
+    },
+    "te-IN": {
+      "text": "ఈ ఆఫర్ గురించి కలిసి తెలుసుకుందాం. నిర్ణయం తీసుకునే ముందు ఈ ఆఫర్‌ను ఒకసారి పరిశీలించండి. పరిమిత సమయం ఉన్న ఆఫర్లు త్వరగా నిర్ణయం తీసుకోవాలనే ఒత్తిడిని కలిగించవచ్చు. తక్కువ స్టాక్ ఉందనే సందేశాలు తొందరపడే భావనను కలిగించవచ్చు. ఒక అవకాశాన్ని కోల్పోతున్నామనే భావన కలగవచ్చు. ప్రజాదరణ మాత్రమే ఉత్పత్తి నాణ్యతకు నిర్ధారణ కాదు. భావోద్వేగ సందేశాలు కొనుగోలు నిర్ణయాలను ప్రభావితం చేయవచ్చు. ధృవీకరించిన ధరల పోలికలో సూచించిన అసలు ధర ఎక్కువగా ఉన్నట్లు తేలింది. కొన్ని ప్రకటనలలోని వాదనలను ఇంకా ధృవీకరించాల్సి ఉంది. తుది నిర్ణయం మీదే.",
+      "audio_url": "/audio/skincare-te-IN.mp3",
+      "intervention_required": true,
+      "voice": "te-IN-ShrutiNeural"
+    },
+    "hi-IN": {
+      "text": "आइए इस ऑफर को मिलकर समझते हैं। निर्णय लेने से पहले इस ऑफर की समीक्षा करें। सीमित समय वाले ऑफर जल्दी निर्णय लेने का दबाव बना सकते हैं। सीमित स्टॉक के संदेश जल्दबाजी की भावना पैदा कर सकते हैं। आपको अवसर छूट जाने का एहसास हो सकता है। लोकप्रियता अपने आप में उत्पाद की गुणवत्ता का प्रमाण नहीं है। भावनात्मक संदेश खरीदारी के निर्णयों को प्रभावित कर सकते हैं। सत्यापित मूल्य तुलना बढ़ाकर दिखाई गई संदर्भ कीमत का संकेत देती है। कुछ दावों की अभी पुष्टि बाकी है। अंतिम निर्णय आपका है।",
+      "audio_url": "/audio/skincare-hi-IN.mp3",
+      "intervention_required": true,
+      "voice": "hi-IN-SwaraNeural"
+    }
+  },
+  "buy2get2": {
+    "en-IN": {
+      "text": "Let's understand this offer together. Take a moment to review the offer before deciding. Time-limited offers may create pressure to decide quickly. Limited stock messages may create a sense of urgency. You may feel that you are missing an opportunity. Popularity does not necessarily establish product quality. The verified price comparison indicates an inflated reference price. Some claims still need verification. The final decision is yours.",
+      "audio_url": "/audio/buy2get2-en-IN.mp3",
+      "intervention_required": true,
+      "voice": "en-IN-NeerjaNeural"
+    },
+    "te-IN": {
+      "text": "ఈ ఆఫర్ గురించి కలిసి తెలుసుకుందాం. నిర్ణయం తీసుకునే ముందు ఈ ఆఫర్‌ను ఒకసారి పరిశీలించండి. పరిమిత సమయం ఉన్న ఆఫర్లు త్వరగా నిర్ణయం తీసుకోవాలనే ఒత్తిడిని కలిగించవచ్చు. తక్కువ స్టాక్ ఉందనే సందేశాలు తొందరపడే భావనను కలిగించవచ్చు. ఒక అవకాశాన్ని కోల్పోతున్నామనే భావన కలగవచ్చు. ప్రజాదరణ మాత్రమే ఉత్పత్తి నాణ్యతకు నిర్ధారణ కాదు. ధృవీకరించిన ధరల పోలికలో సూచించిన అసలు ధర ఎక్కువగా ఉన్నట్లు తేలింది. కొన్ని ప్రకటనలలోని వాదనలను ఇంకా ధృవీకరించాల్సి ఉంది. తుది నిర్ణయం మీదే.",
+      "audio_url": "/audio/buy2get2-te-IN.mp3",
+      "intervention_required": true,
+      "voice": "te-IN-ShrutiNeural"
+    },
+    "hi-IN": {
+      "text": "आइए इस ऑफर को मिलकर समझते हैं। निर्णय लेने से पहले इस ऑफर की समीक्षा करें। सीमित समय वाले ऑफर जल्दी निर्णय लेने का दबाव बना सकते हैं। सीमित स्टॉक के संदेश जल्दबाजी की भावना पैदा कर सकते हैं। आपको अवसर छूट जाने का एहसास हो सकता है। लोकप्रियता अपने आप में उत्पाद की गुणवत्ता का प्रमाण नहीं है। सत्यापित मूल्य तुलना बढ़ाकर दिखाई गई संदर्भ कीमत का संकेत देती है। कुछ दावों की अभी पुष्टि बाकी है। अंतिम निर्णय आपका है।",
+      "audio_url": "/audio/buy2get2-hi-IN.mp3",
+      "intervention_required": true,
+      "voice": "hi-IN-SwaraNeural"
+    }
+  }
+}
