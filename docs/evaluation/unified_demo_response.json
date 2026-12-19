@@ -1,0 +1,213 @@
+{
+  "investigation_id": "demo_76edc85f-318e-4d49-933e-bcacc5858897",
+  "is_demo": true,
+  "product_context": {
+    "product_name": "Demo Fresh Drink",
+    "category": "food"
+  },
+  "persuasion_intelligence": {
+    "techniques": {
+      "urgency": {
+        "status": "detected",
+        "reason": "Exact persuasion triggers identified",
+        "trigger_evidence": [
+          {
+            "text": "Hurry",
+            "start": 29,
+            "end": 34
+          },
+          {
+            "text": "Offer ends",
+            "start": 36,
+            "end": 46
+          }
+        ],
+        "ml_prediction": 0,
+        "ml_probability": 0.25045732479764693
+      },
+      "scarcity": {
+        "status": "detected",
+        "reason": "Exact persuasion triggers identified",
+        "trigger_evidence": [
+          {
+            "text": "Only 3 left",
+            "start": 56,
+            "end": 67
+          }
+        ],
+        "ml_prediction": 0,
+        "ml_probability": 0.24692753587278699
+      },
+      "fomo": {
+        "status": "detected",
+        "reason": "Exact persuasion triggers identified",
+        "trigger_evidence": [
+          {
+            "text": "Don't miss out",
+            "start": 69,
+            "end": 83
+          }
+        ],
+        "ml_prediction": null,
+        "ml_probability": null
+      },
+      "social_proof": {
+        "status": "detected",
+        "reason": "Exact persuasion triggers identified",
+        "trigger_evidence": [
+          {
+            "text": "Trusted by",
+            "start": 85,
+            "end": 95
+          }
+        ],
+        "ml_prediction": null,
+        "ml_probability": null
+      },
+      "emotional_appeal": {
+        "status": "detected",
+        "reason": "Exact persuasion triggers identified",
+        "trigger_evidence": [
+          {
+            "text": "You deserve",
+            "start": 112,
+            "end": 123
+          }
+        ],
+        "ml_prediction": null,
+        "ml_probability": null
+      },
+      "fake_discount": {
+        "status": "needs_verification",
+        "reason": "Historical price evidence required",
+        "trigger_evidence": [],
+        "ml_prediction": null,
+        "ml_probability": null
+      }
+    },
+    "influence_score": 70,
+    "influence_level": "Moderate",
+    "intervention_required": false,
+    "detected_techniques": [
+      "urgency",
+      "scarcity",
+      "fomo",
+      "social_proof",
+      "emotional_appeal"
+    ],
+    "pending_verification": [
+      "fake_discount"
+    ],
+    "disclaimer": "This score reflects detected marketing techniques, not product quality, fraud probability or brand trustworthiness. The final decision is yours.",
+    "loaded_ml_models": [
+      "urgency",
+      "scarcity"
+    ],
+    "evaluation_status": "preliminary"
+  },
+  "claim_intelligence": [
+    {
+      "claim_id": "claim_1dfe15e9-cdf2-4283-9e7e-ea1900cbbbdf",
+      "original_claim": "Sugar Free",
+      "normalized_claim": "sugar free",
+      "claim_type": "sugar_free",
+      "product_context": {
+        "product_name": "Demo Fresh Drink",
+        "brand": null,
+        "category": "food",
+        "variant": null,
+        "barcode": null,
+        "fssai_license": null
+      },
+      "claim_status": "needs_verification",
+      "reason_code": "applicability_uncertain",
+      "confidence_score": null,
+      "evidence_ids": [
+        "ev_e9db4e7a-eef3-422d-8df0-5f492f846c94",
+        "rag_924ee01b-8f1b-57c0-886e-55387db536da"
+      ],
+      "explanation": "The declared sugar quantity is 8.0 g per 100ml. The retrieved reference limit is 0.5 g on the same measurement basis. A potential discrepancy was identified. Additional verification is required.",
+      "contradictions": [
+        "Declared sugars: 8.0 g per 100ml; retrieved reference limit: 0.5 g per 100ml."
+      ],
+      "missing_information": [
+        "Verified product label and variant identity",
+        "Verified current and applicable regulatory reference"
+      ],
+      "recommended_actions": [
+        "Verify: Verified product label and variant identity",
+        "Verify: Verified current and applicable regulatory reference"
+      ],
+      "requires_additional_input": true,
+      "verification_status": "pending",
+      "is_demo": true,
+      "disclaimer": "UNLOOP provides informational evidence analysis, not product certification or a legal determination. Evidence may be incomplete or subject to change. The final decision is yours."
+    }
+  ],
+  "voice_intelligence": {
+    "en": {
+      "language": "en",
+      "locale": "en-IN",
+      "influence_score": 70,
+      "intervention_required": false,
+      "voice_message": "Let's understand this offer together. Time-limited offers may create pressure to decide quickly. Limited stock messages may create a sense of urgency. You may feel that you are missing an opportunity. Popularity does not necessarily establish product quality. Emotional messages may influence purchasing decisions. Some claims still need verification. The final decision is yours.",
+      "source": "template",
+      "detected_techniques": [
+        "urgency",
+        "scarcity",
+        "fomo",
+        "social_proof",
+        "emotional_appeal"
+      ]
+    },
+    "te": {
+      "language": "te",
+      "locale": "te-IN",
+      "influence_score": 70,
+      "intervention_required": false,
+      "voice_message": "ఈ ఆఫర్ గురించి కలిసి తెలుసుకుందాం. పరిమిత సమయం ఉన్న ఆఫర్లు త్వరగా నిర్ణయం తీసుకోవాలనే ఒత్తిడిని కలిగించవచ్చు. తక్కువ స్టాక్ ఉందనే సందేశాలు తొందరపడే భావనను కలిగించవచ్చు. ఒక అవకాశాన్ని కోల్పోతున్నామనే భావన కలగవచ్చు. ప్రజాదరణ మాత్రమే ఉత్పత్తి నాణ్యతకు నిర్ధారణ కాదు. భావోద్వేగ సందేశాలు కొనుగోలు నిర్ణయాలను ప్రభావితం చేయవచ్చు. కొన్ని ప్రకటనలలోని వాదనలను ఇంకా ధృవీకరించాల్సి ఉంది. తుది నిర్ణయం మీదే.",
+      "source": "template",
+      "detected_techniques": [
+        "urgency",
+        "scarcity",
+        "fomo",
+        "social_proof",
+        "emotional_appeal"
+      ]
+    },
+    "hi": {
+      "language": "hi",
+      "locale": "hi-IN",
+      "influence_score": 70,
+      "intervention_required": false,
+      "voice_message": "आइए इस ऑफर को मिलकर समझते हैं। सीमित समय वाले ऑफर जल्दी निर्णय लेने का दबाव बना सकते हैं। सीमित स्टॉक के संदेश जल्दबाजी की भावना पैदा कर सकते हैं। आपको अवसर छूट जाने का एहसास हो सकता है। लोकप्रियता अपने आप में उत्पाद की गुणवत्ता का प्रमाण नहीं है। भावनात्मक संदेश खरीदारी के निर्णयों को प्रभावित कर सकते हैं। कुछ दावों की अभी पुष्टि बाकी है। अंतिम निर्णय आपका है।",
+      "source": "template",
+      "detected_techniques": [
+        "urgency",
+        "scarcity",
+        "fomo",
+        "social_proof",
+        "emotional_appeal"
+      ]
+    }
+  },
+  "claim_herd_summary": [
+    {
+      "claim_signature": "1f254dab9e43707ded9ce3948816820bf88598eb845a5f2c6c8ab9c329e3f977",
+      "regulatory_key": "reg:v1:fssai:food:sugar_free",
+      "occurrence_count": 3,
+      "repeated_claim": true
+    },
+    {
+      "claim_signature": "1a61739bade17e3633e196d3c727ab4f45740b4b5c4159dd2cf8e62c93ef4fc0",
+      "regulatory_key": "reg:v1:fssai:food:low_sugar",
+      "occurrence_count": 1,
+      "repeated_claim": false
+    }
+  ],
+  "influence_score": 70,
+  "influence_level": "Moderate",
+  "intervention_required": false,
+  "processing_seconds": 0.104,
+  "disclaimer": "We investigate. We inform. You decide."
+}

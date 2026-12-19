@@ -1,0 +1,53 @@
+{
+  "project": "UNLOOP",
+  "module": "AI Intelligence Integration",
+  "generated_at": "2026-12-19T17:38:07.694706+00:00",
+  "status": "local_integration_passed",
+  "engines_tested": [
+    "persuasion_engine",
+    "rag_engine",
+    "claim_engine",
+    "voice_engine",
+    "claim_herd_engine"
+  ],
+  "total_checks": 15,
+  "passed_checks": 15,
+  "failed_checks": 0,
+  "functional_success_rate": 100.0,
+  "check_results": {
+    "Influence score correct": true,
+    "Influence level correct": true,
+    "Intervention threshold correct": true,
+    "Five persuasion techniques detected": true,
+    "Fake discount requires verification": true,
+    "RAG retrieval successful": true,
+    "Claim classification correct": true,
+    "Contradiction identified": true,
+    "Evidence references available": true,
+    "Three voice languages available": true,
+    "Voice score consistency": true,
+    "Repeated claim correctly counted": true,
+    "No raw claims in herd output": true,
+    "Demo flags preserved": true,
+    "JSON serialization successful": true
+  },
+  "performance": {
+    "first_retrieval_seconds": 8.234,
+    "warm_local_workflow_seconds": 0.104,
+    "production_latency_verified": false
+  },
+  "supported_languages": [
+    "en",
+    "te",
+    "hi"
+  ],
+  "limitations": [
+    "Local notebook integration only",
+    "Fictional demonstration data",
+    "Regulatory source verification pending",
+    "Oracle-backed API integration requires confirmation",
+    "Independent six-technique ML benchmark pending",
+    "Production latency and test coverage not verified"
+  ],
+  "is_demo": true
+}
