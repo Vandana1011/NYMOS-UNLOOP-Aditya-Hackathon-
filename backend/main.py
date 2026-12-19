@@ -7,7 +7,9 @@ from backend.routes.auth import router as auth_router
 from backend.routes.diary import router as diary_router
 from backend.routes.decisions import router as decisions_router
 from backend.routes.investigations import router as investigations_router
+from backend.routes.intelligence import router as intelligence_router
 from backend.security.dependencies import get_current_user
+
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -19,6 +21,8 @@ app.include_router(auth_router)
 app.include_router(diary_router)
 app.include_router(decisions_router)
 app.include_router(investigations_router)
+app.include_router(intelligence_router)
+
 
 @app.get("/")
 def home():
@@ -27,12 +31,14 @@ def home():
         "status": "running"
     }
 
+
 @app.get("/health")
 def health_check():
     return {
         "status": "healthy",
         "application": settings.APP_NAME
     }
+
 
 @app.get("/protected")
 def protected_route(current_user: dict = Depends(get_current_user)):
@@ -41,6 +47,5 @@ def protected_route(current_user: dict = Depends(get_current_user)):
         "user_id": current_user
     }
 
-# Configure Swagger Bearer authentication
-bearer_scheme = HTTPBearer()
 
+bearer_scheme = HTTPBearer()
