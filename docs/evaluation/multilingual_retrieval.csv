@@ -1,0 +1,4 @@
+language,target_rank_before,hit_at_5_before,top_authority,retrieval_seconds_before,target_rank_after,hit_at_5_after,retrieval_seconds_after
+English,2,1,FSSAI,0.074,2,1,0.08
+Telugu,0,0,FSSAI,0.057,1,1,0.17
+Hindi,0,0,FSSAI,0.052,1,1,0.093
