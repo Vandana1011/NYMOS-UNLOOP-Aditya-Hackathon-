@@ -1,0 +1,156 @@
+{
+  "report_id": "identity_79f81825-1f7c-47bf-a00d-95e4be5c3b2d",
+  "product_identity": {
+    "product_name": "Demo Fresh Drink",
+    "brand": "Demo Fresh",
+    "category": "food",
+    "variant": "Orange",
+    "quantity": "250 ml",
+    "manufacturer": null,
+    "barcode": null,
+    "fssai_license": null,
+    "ingredients": [
+      "Water",
+      "Sugar",
+      "Orange Juice"
+    ],
+    "nutrition": {
+      "total_sugars_g_per_100ml": 8.0
+    },
+    "evidence_ids": [],
+    "is_demo": true
+  },
+  "information_availability": {
+    "available_identity_fields": [
+      "product_name",
+      "brand",
+      "category",
+      "variant",
+      "quantity"
+    ],
+    "missing_information": [
+      "manufacturer",
+      "barcode",
+      "fssai_license"
+    ],
+    "barcode_available": false,
+    "fssai_available": false,
+    "fssai_applicability": "applicable",
+    "fallback_required": true,
+    "fallback_fields": [
+      "product_name",
+      "brand",
+      "category",
+      "ingredients"
+    ],
+    "verification_status": "pending",
+    "is_demo": true
+  },
+  "fallback_queries": {
+    "product_identity_queries": [
+      "demo fresh demo fresh drink orange 250 ml official product information",
+      "demo fresh demo fresh drink orange 250 ml manufacturer packaging details"
+    ],
+    "regulatory_queries": [
+      "FSSAI food packaging labelling mandatory declarations",
+      "FSSAI food manufacturer licence number labelling requirements",
+      "FSSAI food ingredients nutritional information requirements"
+    ],
+    "candidate_authorities": [
+      "FSSAI"
+    ],
+    "product_category": "food",
+    "identifiers_inferred": false,
+    "is_demo": true
+  },
+  "identity_comparison": {
+    "identity_comparison_status": "potential_discrepancy",
+    "matching_fields": [
+      "product_name",
+      "brand"
+    ],
+    "discrepancies": [
+      {
+        "field": "variant",
+        "observed_value": "orange",
+        "reference_value": "mango"
+      },
+      {
+        "field": "quantity",
+        "observed_value": "250 ml",
+        "reference_value": "500 ml"
+      }
+    ],
+    "missing_comparison_fields": [
+      "manufacturer",
+      "barcode"
+    ],
+    "verification_status": "pending",
+    "authenticity_confirmed": false,
+    "is_demo": true
+  },
+  "regulatory_evidence": {
+    "retrieval_status": "success",
+    "total_screened": 3,
+    "potentially_relevant_count": 2,
+    "evidence": [
+      {
+        "evidence_id": "rag_7ef68b47-314a-5131-bfb9-2bf7b2b32113",
+        "source_title": "Compendium_Advertising_Claims_Regulations_14_12_2022.pdf",
+        "source_authority": "FSSAI",
+        "source_url": "https://www.fssai.gov.in/docs/food-law/regulations/Compendium_Advertising_Claims_Regulations_14_12_2022.pdf",
+        "page_number": 15,
+        "matched_keywords": [],
+        "relevance_status": "relevance_uncertain",
+        "verification_status": "pending",
+        "applicability_confirmed": false,
+        "is_demo": false
+      },
+      {
+        "evidence_id": "rag_0d5f92ee-2f04-5422-93c8-aacf336bc90b",
+        "source_title": "Compendium_Advertising_Claims_Regulations_14_12_2022.pdf",
+        "source_authority": "FSSAI",
+        "source_url": "https://www.fssai.gov.in/docs/food-law/regulations/Compendium_Advertising_Claims_Regulations_14_12_2022.pdf",
+        "page_number": 3,
+        "matched_keywords": [
+          "license number",
+          "packaging and labelling",
+          "mandatory declaration"
+        ],
+        "relevance_status": "potentially_relevant",
+        "verification_status": "pending",
+        "applicability_confirmed": false,
+        "is_demo": false
+      },
+      {
+        "evidence_id": "rag_2b9e8abb-f81f-5d7a-849c-8bd5c94793f0",
+        "source_title": "Compendium_Advertising_Claims_Regulations_14_12_2022.pdf",
+        "source_authority": "FSSAI",
+        "source_url": "https://www.fssai.gov.in/docs/food-law/regulations/Compendium_Advertising_Claims_Regulations_14_12_2022.pdf",
+        "page_number": 3,
+        "matched_keywords": [
+          "license number",
+          "mandatory declaration"
+        ],
+        "relevance_status": "potentially_relevant",
+        "verification_status": "pending",
+        "applicability_confirmed": false,
+        "is_demo": false
+      }
+    ],
+    "regulatory_compliance_confirmed": false
+  },
+  "claim_status": "needs_verification",
+  "verification_status": "pending",
+  "barcode_verified": false,
+  "fssai_verified": false,
+  "authenticity_confirmed": false,
+  "recommended_actions": [
+    "Obtain a readable barcode if available.",
+    "Check the complete packaging for the FSSAI licence number.",
+    "Confirm the exact product variant and quantity before comparison.",
+    "Verify regulatory evidence using current applicable official sources."
+  ],
+  "is_demo": true,
+  "disclaimer": "Identity consistency does not establish product authenticity. Missing information does not establish regulatory violations. We investigate. We inform. You decide."
+}

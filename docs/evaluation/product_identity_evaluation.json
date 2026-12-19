@@ -1,0 +1,69 @@
+{
+  "project": "UNLOOP",
+  "module": "Product Identity and Regulatory Intelligence",
+  "generated_at": "2026-12-19T20:55:14.840310+00:00",
+  "status": "local_functional_validation_passed",
+  "testing": {
+    "notebook_checks": 20,
+    "notebook_passed": 20,
+    "exported_module_checks": 10,
+    "exported_module_passed": 10,
+    "total_checks": 30,
+    "total_passed": 30,
+    "total_failed": 0,
+    "functional_success_rate": 100.0
+  },
+  "check_results": {
+    "notebook": {
+      "Product name normalized": true,
+      "Missing barcode preserved": true,
+      "Missing FSSAI preserved": true,
+      "Missing identifiers activate fallback": true,
+      "Food routed to FSSAI": true,
+      "Cosmetics do not require FSSAI": true,
+      "Cosmetics routed correctly": true,
+      "Present identifiers disable missing identifier fallback": true,
+      "Matching fields identified": true,
+      "Consistent identity status": true,
+      "Discrepancies identified": true,
+      "Regulatory evidence screened": true,
+      "Missing reference handled": true,
+      "No identifiers invented": true,
+      "No false barcode verification": true,
+      "No false FSSAI verification": true,
+      "No false authenticity confirmation": true,
+      "Demo flag preserved": true,
+      "Unverified evidence handled safely": true,
+      "JSON serialization successful": true
+    },
+    "exported_module": {
+      "Module imported": true,
+      "Fallback activated": true,
+      "Identity discrepancies detected": true,
+      "Regulatory evidence available": true,
+      "Safe claim classification": true,
+      "No false barcode verification": true,
+      "No false FSSAI verification": true,
+      "No false authenticity confirmation": true,
+      "Demo flag preserved": true,
+      "JSON serialization successful": true
+    }
+  },
+  "regulatory_retrieval": {
+    "retrieval_seconds": 8.618,
+    "retrieved_passages": 3,
+    "potentially_relevant_passages": 2,
+    "source_verification_completed": false
+  },
+  "limitations": [
+    "Fictional product and reference data",
+    "Provisional product identity schema",
+    "Exact field comparison only",
+    "Keyword-based regulatory relevance screening",
+    "Public product lookup pending",
+    "Barcode and FSSAI verification pending",
+    "Oracle and investigation adapter integration pending",
+    "Production latency and test coverage not verified"
+  ],
+  "is_demo": true
+}
