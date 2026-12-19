@@ -1,4 +1,8 @@
-import { apiRequest, isBackendConfigured } from "@/services/apiClient";
+import {
+  apiRequest,
+  isBackendConfigured,
+  setAccessToken,
+} from "@/services/apiClient";
 import type { AuthSession } from "@/types/auth";
 
 export interface LoginPayload {
@@ -13,11 +17,6 @@ export interface RegisterPayload {
   privacyConsent: boolean;
 }
 
-/**
- * Auth API adapter (ADR-017).
- * Exact endpoint paths are placeholders pending backend contract freeze.
- * Roles are ALWAYS assigned by the backend — never supplied by the client.
- */
 const AUTH_ENDPOINTS = {
   login: "/auth/login",
   register: "/auth/register",
@@ -25,46 +24,92 @@ const AUTH_ENDPOINTS = {
   forgotPassword: "/auth/forgot-password",
 } as const;
 
+interface BackendLoginResponse {
+  access_token: string;
+  token_type: string;
+  user: {
+    user_id: number | string;
+    email: string;
+    username: string;
+  };
+}
+
+interface BackendRegisterResponse {
+  user_id: number | string;
+  email: string;
+  username: string;
+  created_at?: string;
+  is_active?: boolean;
+}
+
 export function isAuthBackendReady(): boolean {
   return isBackendConfigured();
 }
 
-export async function loginRequest(payload: LoginPayload): Promise<AuthSession> {
-  return apiRequest<AuthSession>(AUTH_ENDPOINTS.login, {
-    method: "POST",
-    body: JSON.stringify(payload),
-  });
+export async function loginRequest(
+  payload: LoginPayload
+): Promise<AuthSession> {
+  const response = await apiRequest<BackendLoginResponse>(
+    AUTH_ENDPOINTS.login,
+    {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }
+  );
+
+  setAccessToken(response.access_token);
+
+  return {
+    accessToken: response.access_token,
+    user: {
+      id: String(response.user.user_id),
+      fullName: response.user.username,
+      email: response.user.email,
+      role: "user",
+    },
+  };
 }
 
-export async function registerRequest(payload: RegisterPayload): Promise<AuthSession> {
-  return apiRequest<AuthSession>(AUTH_ENDPOINTS.register, {
-    method: "POST",
-    body: JSON.stringify({
-      fullName: payload.fullName,
-      email: payload.email,
-      password: payload.password,
-      privacyConsent: payload.privacyConsent,
-    }),
+export async function registerRequest(
+  payload: RegisterPayload
+): Promise<AuthSession> {
+  await apiRequest<BackendRegisterResponse>(
+    AUTH_ENDPOINTS.register,
+    {
+      method: "POST",
+      body: JSON.stringify({
+        username: payload.fullName.trim(),
+        email: payload.email.trim(),
+        password: payload.password,
+      }),
+    }
+  );
+
+  // Registration creates the account; login obtains its JWT.
+  return loginRequest({
+    email: payload.email.trim(),
+    password: payload.password,
   });
 }
 
 export async function logoutRequest(): Promise<void> {
-  if (!isBackendConfigured()) return;
-  await apiRequest<void>(AUTH_ENDPOINTS.logout, { method: "POST" });
+  setAccessToken(null);
+
+  // Backend currently has no logout endpoint.
 }
 
-export async function forgotPasswordRequest(email: string): Promise<{ message: string }> {
-  return apiRequest<{ message: string }>(AUTH_ENDPOINTS.forgotPassword, {
-    method: "POST",
-    body: JSON.stringify({ email }),
-  });
+export async function forgotPasswordRequest(
+  _email: string
+): Promise<{ message: string }> {
+  throw new Error(
+    "Password recovery is not yet available. Please contact the administrator."
+  );
 }
 
-/**
- * Explicit local Demo Mode session for frontend preview only when
- * VITE_API_BASE_URL is not configured. Always grants standard "user" role.
- */
-export function createDemoUserSession(email?: string, fullName?: string): AuthSession {
+export function createDemoUserSession(
+  email?: string,
+  fullName?: string
+): AuthSession {
   return {
     user: {
       id: "demo-user-local",

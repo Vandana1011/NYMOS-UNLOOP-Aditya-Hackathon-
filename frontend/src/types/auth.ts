@@ -4,12 +4,12 @@ export interface AuthUser {
   id: string;
   fullName: string;
   email: string;
-  /** Role MUST be assigned by the backend — never trusted from client selection. */
   role: UserRole;
   createdAt?: string;
 }
 
 export interface AuthSession {
   user: AuthUser;
+  accessToken?: string;
   expiresAt?: string;
 }
