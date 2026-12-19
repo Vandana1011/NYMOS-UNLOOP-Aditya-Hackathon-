@@ -1,5 +1,42 @@
-
-# Protect secrets
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Test and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Local databases
+*.db
+*.sqlite3
+
+# Oracle wallet and credentials
+wallet/
+*.p12
+*.sso
+cwallet.sso
+ewallet.p12
+
+datasets/evidence_records.json
