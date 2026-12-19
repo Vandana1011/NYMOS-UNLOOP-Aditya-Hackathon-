@@ -29,6 +29,13 @@ from backend.engines.intelligence.voice_engine import (
     generate_voice_message,
 )
 
+from backend.engines.intelligence.product_identity_engine import (
+    ProductIdentity,
+    build_product_identity_report,
+)
+
+from backend.knowledge_base.vector_search import search_evidence
+
 
 router = APIRouter(
     prefix="/intelligence",
@@ -46,17 +53,16 @@ class ClaimHerdRecord(BaseModel):
 class IntelligenceRequest(BaseModel):
     claim_text: str = Field(min_length=1)
     product_context: ProductContext
-
-    extracted_evidence: list[ProductEvidence] = Field(
-        default_factory=list
-    )
-
+    extracted_evidence: list[ProductEvidence] = Field(default_factory=list)
     language: Literal["en", "te", "hi"] = "en"
-
     claim_herd_records: list[ClaimHerdRecord] = Field(
         default_factory=list,
         max_length=500,
     )
+
+    product_identity: ProductIdentity | None = None
+    product_reference: ProductIdentity | None = None
+    include_identity_regulatory_evidence: bool = False
 
 
 @router.post("/analyze")
@@ -74,13 +80,8 @@ def analyze_intelligence(
             ],
         )
 
-        persuasion_result = investigate_persuasion(
-            request.claim_text
-        )
-
-        influence_score = persuasion_result.get(
-            "influence_score", 0
-        )
+        persuasion_result = investigate_persuasion(request.claim_text)
+        influence_score = persuasion_result.get("influence_score", 0)
 
         pending_verification = (
             claim_result.get("verification_status") != "verified"
@@ -97,9 +98,7 @@ def analyze_intelligence(
         excluded_records = []
 
         for record in request.claim_herd_records:
-            privacy_result = screen_claim_privacy(
-                record.claim
-            )
+            privacy_result = screen_claim_privacy(record.claim)
 
             if privacy_result["eligible_for_hashing"]:
                 eligible_records.append(record.model_dump())
@@ -109,11 +108,13 @@ def analyze_intelligence(
                     "detected_types": privacy_result["detected_types"],
                 })
 
-        repeated_claims = detect_repeated_claims(
-            eligible_records
-        ) if eligible_records else []
+        repeated_claims = (
+            detect_repeated_claims(eligible_records)
+            if eligible_records
+            else []
+        )
 
-        return {
+        response = {
             "status": "success",
             "claim_analysis": claim_result,
             "persuasion_analysis": persuasion_result,
@@ -128,11 +129,57 @@ def analyze_intelligence(
             },
         }
 
+        # Optional Product Identity analysis
+        if request.product_identity is not None:
+            regulatory_result = None
+
+            if request.include_identity_regulatory_evidence:
+                category = (
+                    request.product_identity.category or ""
+                ).strip().casefold()
+
+                if category in {"food", "cosmetics"}:
+                    fallback_queries = (
+                        build_product_identity_report(
+                            request.product_identity
+                        ).get("fallback_queries", {})
+                    )
+
+                    queries = fallback_queries.get(
+                        "regulatory_queries", []
+                    )
+
+                    if queries:
+                        raw_result = search_evidence(
+                            query=queries[0],
+                            top_k=5,
+                            include_demo=False,
+                            filters={"product_category": category},
+                        )
+
+                        regulatory_result = {
+                            **raw_result,
+                            "retrieval_status": (
+                                "error"
+                                if raw_result.get("error")
+                                else "success"
+                                if raw_result.get("total_results", 0) > 0
+                                else "no_results"
+                            ),
+                        }
+
+            response["product_identity_analysis"] = (
+                build_product_identity_report(
+                    product=request.product_identity,
+                    reference=request.product_reference,
+                    regulatory_result=regulatory_result,
+                )
+            )
+
+        return response
+
     except ValueError as error:
-        raise HTTPException(
-            status_code=422,
-            detail=str(error),
-        )
+        raise HTTPException(status_code=422, detail=str(error))
 
     except RuntimeError:
         raise HTTPException(
