@@ -3,6 +3,12 @@ import { ApiError } from "@/types/api";
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/+$/, "") || "";
 const DEFAULT_TIMEOUT_MS = 15_000;
 
+let accessToken: string | null = null;
+
+export function setAccessToken(token: string | null): void {
+  accessToken = token;
+}
+
 export function isBackendConfigured(): boolean {
   return Boolean(API_BASE_URL);
 }
@@ -12,12 +18,6 @@ interface RequestOptions extends RequestInit {
   onUnauthorized?: () => void;
 }
 
-/**
- * Central typed API client for UNLOOP (ADR-017).
- * - Never exposes secrets in frontend code.
- * - Explicitly surfaces 401, 403, 429, timeout, and network errors.
- * - Does NOT fabricate fallback results when backend is unavailable.
- */
 export async function apiRequest<T>(
   path: string,
   options: RequestOptions = {}
@@ -30,26 +30,41 @@ export async function apiRequest<T>(
     });
   }
 
-  const controller = new AbortController();
-  const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
-  const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
+  const {
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+    onUnauthorized,
+    ...fetchOptions
+  } = options;
 
-  const headers = new Headers(options.headers);
-  const isFormData = options.body instanceof FormData;
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(
+    () => controller.abort(),
+    timeoutMs
+  );
+
+  const headers = new Headers(fetchOptions.headers);
+  const isFormData = fetchOptions.body instanceof FormData;
+
   if (!isFormData && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
 
+  if (accessToken) {
+    headers.set("Authorization", `Bearer ${accessToken}`);
+  }
+
   try {
     const response = await fetch(`${API_BASE_URL}${path}`, {
-      ...options,
+      ...fetchOptions,
       headers,
       credentials: "include",
       signal: controller.signal,
     });
 
     if (response.status === 401) {
-      options.onUnauthorized?.();
+      accessToken = null;
+      onUnauthorized?.();
+
       throw new ApiError({
         status: 401,
         code: "UNAUTHENTICATED",
@@ -67,23 +82,35 @@ export async function apiRequest<T>(
 
     if (response.status === 429) {
       const retryHeader = response.headers.get("Retry-After");
-      const retryAfterSeconds = retryHeader ? Number.parseInt(retryHeader, 10) : undefined;
+      const retryAfterSeconds = retryHeader
+        ? Number.parseInt(retryHeader, 10)
+        : undefined;
+
       throw new ApiError({
         status: 429,
         code: "RATE_LIMITED",
         message: "Too many requests. Please wait a moment and try again.",
-        retryAfterSeconds: Number.isFinite(retryAfterSeconds) ? retryAfterSeconds : undefined,
+        retryAfterSeconds: Number.isFinite(retryAfterSeconds)
+          ? retryAfterSeconds
+          : undefined,
       });
     }
 
     if (!response.ok) {
       let detail = `Request failed (${response.status}).`;
+
       try {
-        const body = (await response.json()) as { message?: string; error?: string };
-        detail = body.message || body.error || detail;
+        const body = await response.json() as {
+          message?: string;
+          error?: string;
+          detail?: string;
+        };
+
+        detail = body.message || body.error || body.detail || detail;
       } catch {
-        // Keep generic message when response body is not JSON.
+        // Keep generic message.
       }
+
       throw new ApiError({
         status: response.status,
         code: "SERVER_ERROR",
@@ -100,6 +127,7 @@ export async function apiRequest<T>(
     if (err instanceof ApiError) {
       throw err;
     }
+
     if (err instanceof DOMException && err.name === "AbortError") {
       throw new ApiError({
         status: 0,
@@ -107,6 +135,7 @@ export async function apiRequest<T>(
         message: "The request took too long to respond. Please try again.",
       });
     }
+
     throw new ApiError({
       status: 0,
       code: "NETWORK_ERROR",
