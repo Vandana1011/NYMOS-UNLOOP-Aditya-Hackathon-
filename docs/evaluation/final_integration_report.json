@@ -1,14 +1,14 @@
 {
   "project": "UNLOOP",
-  "module": "AI Intelligence Integration",
-  "generated_at": "2026-12-19T17:38:07.694706+00:00",
+  "module": "Final AI Intelligence Integration",
+  "generated_at": "2026-12-19T20:11:49.644261+00:00",
   "status": "local_integration_passed",
   "engines_tested": [
-    "persuasion_engine",
-    "rag_engine",
-    "claim_engine",
-    "voice_engine",
-    "claim_herd_engine"
+    "persuasion_engine.py",
+    "rag_engine.py",
+    "claim_engine.py",
+    "voice_engine.py",
+    "claim_herd_engine.py"
   ],
   "total_checks": 15,
   "passed_checks": 15,
@@ -32,8 +32,8 @@
     "JSON serialization successful": true
   },
   "performance": {
-    "first_retrieval_seconds": 8.234,
-    "warm_local_workflow_seconds": 0.104,
+    "initial_retrieval_seconds": 7.555,
+    "warm_local_workflow_seconds": 0.093,
     "production_latency_verified": false
   },
   "supported_languages": [
@@ -45,7 +45,7 @@
     "Local notebook integration only",
     "Fictional demonstration data",
     "Regulatory source verification pending",
-    "Oracle-backed API integration requires confirmation",
+    "Oracle-backed API integration not tested here",
     "Independent six-technique ML benchmark pending",
     "Production latency and test coverage not verified"
   ],
