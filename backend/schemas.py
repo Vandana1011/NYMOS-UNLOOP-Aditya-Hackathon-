@@ -79,3 +79,9 @@ class DecisionResponse(BaseModel):
     decision: str
     reflection: Optional[str] = None
     decided_at: Optional[datetime] = None
+
+# AUTHENTICATION SCHEMAS
+
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=8, max_length=128)
