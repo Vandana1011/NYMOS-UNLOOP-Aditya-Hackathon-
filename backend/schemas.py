@@ -1,8 +1,8 @@
 
 from datetime import datetime
-from typing import Optional
+from typing import Optional, Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, HttpUrl
 
 
 # USER SCHEMAS
@@ -27,7 +27,7 @@ class UserResponse(BaseModel):
 
 class InvestigationCreate(BaseModel):
     product_name: Optional[str] = Field(default=None, max_length=255)
-    product_url: Optional[str] = Field(default=None, max_length=2000)
+    product_url: Optional[HttpUrl] = Field(default=None, max_length=2000)
     claim_text: Optional[str] = None
 
 
@@ -48,7 +48,7 @@ class InvestigationResponse(BaseModel):
 class DiaryEntryCreate(BaseModel):
     exposure_type: str = Field(min_length=1, max_length=100)
     description: Optional[str] = None
-    source_url: Optional[str] = Field(default=None, max_length=2000)
+    source_url: Optional[HttpUrl] = None
 
 
 class DiaryEntryResponse(BaseModel):
@@ -65,8 +65,8 @@ class DiaryEntryResponse(BaseModel):
 # USER DECISION SCHEMAS
 
 class DecisionCreate(BaseModel):
-    investigation_id: int
-    decision: str = Field(min_length=1, max_length=30)
+    investigation_id: int = Field(gt=0)
+    decision: Literal["PURCHASED", "POSTPONED", "NOT_PURCHASED"]
     reflection: Optional[str] = None
 
 
@@ -79,6 +79,7 @@ class DecisionResponse(BaseModel):
     decision: str
     reflection: Optional[str] = None
     decided_at: Optional[datetime] = None
+
 
 # AUTHENTICATION SCHEMAS
 
