@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from backend.database import get_connection
 from backend.schemas import InvestigationCreate, InvestigationResponse
 from backend.security.dependencies import get_current_user
+from backend.engines.investigation.pipeline import run_investigation_pipeline
 
 
 router = APIRouter(
@@ -87,6 +88,21 @@ def create_investigation(
 
         result = convert_row(row)
         connection.commit()
+
+        # Run the evidence extraction pipeline after saving the investigation.
+        try:
+            run_investigation_pipeline(
+                investigation_id=new_id,
+                product_name=investigation.product_name,
+                product_url=investigation.product_url,
+                claim_text=investigation.claim_text,
+            )
+        except Exception as pipeline_error:
+            print(
+                "INVESTIGATION PIPELINE ERROR:",
+                type(pipeline_error).__name__,
+                flush=True,
+            )
 
         return result
 
