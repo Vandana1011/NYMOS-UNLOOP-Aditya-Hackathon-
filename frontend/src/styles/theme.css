@@ -1,0 +1,47 @@
+:root {
+  /* Official UNLOOP brand palette — ADR-016 (Team Nymos spec) */
+  --color-background: #F8F4EE;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #F3ECE3;
+  --color-hero: #EED6DF;
+
+  --color-primary: #681332;
+  --color-primary-dark: #4E0D25;
+  --color-primary-soft: #F5E8ED;
+
+  --color-accent: #B85C7C;
+  --color-pink-soft: #EED6DF;
+  --color-icon-bg: #EED6DF;
+
+  --color-heading: #251C21;
+  --color-text: #3B3036;
+  --color-muted: #665860;
+  --color-border: #E5D9DD;
+  --color-border-strong: #D3BFC6;
+
+  /* Semantic evidence statuses (WCAG AA contrast >= 4.5:1 on light cards) */
+  --color-supported: #1D6F42;
+  --color-supported-bg: #EAF5EE;
+  --color-supported-border: #B7DEC6;
+
+  --color-verify: #915B00;
+  --color-verify-bg: #FCF4E2;
+  --color-verify-border: #E9CFA0;
+
+  --color-misleading: #A32028;
+  --color-misleading-bg: #FCEBEC;
+  --color-misleading-border: #E9BCC0;
+
+  /* Typography — ADR-016 */
+  --font-main: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Manrope", "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Layout */
+  --container-width: 1200px;
+  --radius-card: 16px;
+  --radius-button: 10px;
+
+  /* Elevation (soft offset, never zero-offset glow) */
+  --shadow-card: 0 10px 28px -12px rgba(104, 19, 50, 0.10), 0 2px 6px -2px rgba(37, 28, 33, 0.04);
+  --shadow-elevated: 0 20px 44px -18px rgba(104, 19, 50, 0.16), 0 4px 12px -4px rgba(37, 28, 33, 0.06);
+}

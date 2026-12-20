@@ -1,0 +1,105 @@
+{
+    "project": "UNLOOP",
+    "evaluation_status": "preliminary_development",
+    "dataset_records": 135,
+    "unique_brand_groups": 72,
+    "required_dataset_records": 200,
+    "dataset_target_met": false,
+    "required_techniques": [
+        "urgency",
+        "scarcity",
+        "fomo",
+        "social_proof",
+        "emotional_appeal",
+        "fake_discount"
+    ],
+    "evaluated_techniques": [
+        "urgency",
+        "scarcity"
+    ],
+    "evaluation_method": "3-fold stratified brand-grouped CV",
+    "model_combinations_evaluated": 6,
+    "ml_evaluation_runs": 30,
+    "hybrid_evaluation_runs": 6,
+    "best_ml_model": "C_Combined_TFIDF_LR",
+    "best_ml_macro_f1": 0.7681,
+    "hybrid_macro_f1": 0.9584,
+    "macro_f1_improvement": 0.1902,
+    "original_errors": 11,
+    "hybrid_errors": 2,
+    "macro_f1_target": 0.75,
+    "development_target_met": true,
+    "independent_benchmark_completed": false,
+    "official_requirement_met": false,
+    "model_comparison": [
+        {
+            "Rank": 1,
+            "Model": "F_Hybrid_ML_Rules",
+            "Accuracy": 0.9926731079,
+            "Precision": 1.0,
+            "Recall": 0.875,
+            "Positive_F1": 0.9206349206,
+            "Macro_F1": 0.9583792138,
+            "Evaluation_Type": "Post-hoc development"
+        },
+        {
+            "Rank": 2,
+            "Model": "C_Combined_TFIDF_LR",
+            "Accuracy": 0.9590835895,
+            "Precision": 0.5297619048,
+            "Recall": 0.625,
+            "Positive_F1": 0.5583333333,
+            "Macro_F1": 0.7681415328,
+            "Evaluation_Type": "Grouped cross-validation"
+        },
+        {
+            "Rank": 3,
+            "Model": "B_Char_TFIDF_LR",
+            "Accuracy": 0.9518372127,
+            "Precision": 0.4880952381,
+            "Recall": 0.6666666667,
+            "Positive_F1": 0.5444444444,
+            "Macro_F1": 0.7590145487,
+            "Evaluation_Type": "Grouped cross-validation"
+        },
+        {
+            "Rank": 4,
+            "Model": "A_Word_TFIDF_LR",
+            "Accuracy": 0.9553798858,
+            "Precision": 0.5297619048,
+            "Recall": 0.5416666667,
+            "Positive_F1": 0.5027777778,
+            "Macro_F1": 0.7394059006,
+            "Evaluation_Type": "Grouped cross-validation"
+        },
+        {
+            "Rank": 5,
+            "Model": "D_Combined_TFIDF_SVM",
+            "Accuracy": 0.9628751281,
+            "Precision": 0.4333333333,
+            "Recall": 0.4583333333,
+            "Positive_F1": 0.4345238095,
+            "Macro_F1": 0.7075367373,
+            "Evaluation_Type": "Grouped cross-validation"
+        },
+        {
+            "Rank": 6,
+            "Model": "E_Combined_TFIDF_NB",
+            "Accuracy": 0.9553835456,
+            "Precision": 0.4166666667,
+            "Recall": 0.2916666667,
+            "Positive_F1": 0.3428571429,
+            "Macro_F1": 0.6597942969,
+            "Evaluation_Type": "Grouped cross-validation"
+        }
+    ],
+    "limitations": [
+        "Dataset contains 135 preliminary development records.",
+        "Only urgency and scarcity have sufficient positive samples.",
+        "Human annotation verification remains incomplete.",
+        "Hybrid rules were developed after inspecting validation errors.",
+        "Hybrid results are post-hoc development metrics.",
+        "Independent six-technique held-out evaluation is pending.",
+        "Production persuasion engine remains unchanged."
+    ]
+}
