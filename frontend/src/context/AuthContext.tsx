@@ -14,13 +14,28 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 const WELCOME_SESSION_KEY = "unloop.welcomeSeen";
 const ACCESS_TOKEN_KEY = "unloop.accessToken";
+const SESSION_KEY = "unloop.session";
+
+function readStoredSession(): AuthSession | null {
+  try {
+    const stored = sessionStorage.getItem(SESSION_KEY);
+    if (!stored) return null;
+    const session = JSON.parse(stored) as AuthSession;
+    if (!session.user?.id || !session.accessToken) return null;
+    return session;
+  } catch {
+    sessionStorage.removeItem(SESSION_KEY);
+    sessionStorage.removeItem(ACCESS_TOKEN_KEY);
+    return null;
+  }
+}
 
 /**
  * AuthContext holds verified session state returned by the backend.
  * Role-based access control MUST also be enforced independently by the backend (ADR-018).
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [session, setSessionState] = useState<AuthSession | null>(null);
+  const [session, setSessionState] = useState<AuthSession | null>(readStoredSession);
   const [isLoading] = useState(false);
   const [hasSeenWelcomeThisSession, setHasSeenWelcomeThisSession] = useState<boolean>(
     () => sessionStorage.getItem(WELCOME_SESSION_KEY) === "true"
@@ -30,8 +45,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setSessionState(nextSession);
     if (nextSession?.accessToken) {
       sessionStorage.setItem(ACCESS_TOKEN_KEY, nextSession.accessToken);
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(nextSession));
     } else {
       sessionStorage.removeItem(ACCESS_TOKEN_KEY);
+      sessionStorage.removeItem(SESSION_KEY);
     }
     if (nextSession) {
       sessionStorage.removeItem(WELCOME_SESSION_KEY);
@@ -47,6 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = useCallback(() => {
     setSessionState(null);
     sessionStorage.removeItem(ACCESS_TOKEN_KEY);
+    sessionStorage.removeItem(SESSION_KEY);
     sessionStorage.removeItem(WELCOME_SESSION_KEY);
     setHasSeenWelcomeThisSession(false);
   }, []);

@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, BookOpen, LayoutGrid, ShieldCheck } from "lucide-react";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { DemoBanner } from "@/components/common/DemoBanner";
@@ -13,6 +13,16 @@ const DEMO_NAV = [
 
 export function R3DemoLayout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
+  const navigate = useNavigate();
+  const hasInAppHistory = (window.history.state?.idx ?? 0) > 0;
+
+  const handleBack = () => {
+    if (hasInAppHistory) {
+      navigate(-1);
+    } else {
+      navigate("/demo/r3");
+    }
+  };
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F8F4EE] text-[#251C21]">
@@ -29,13 +39,15 @@ export function R3DemoLayout({ children }: { children: React.ReactNode }) {
 
           <div className="flex items-center gap-2">
             <LanguageSelector />
-            <Link
-              to="/"
+            <button
+              type="button"
+              onClick={handleBack}
+              aria-label={hasInAppHistory ? "Go back to previous page" : "Go to R3 overview"}
               className="inline-flex min-h-9 items-center gap-1.5 rounded-[10px] border border-[#E5D9DD] bg-white px-3 text-xs font-semibold text-[#251C21] hover:border-[#B85C7C] hover:text-[#681332]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">Home</span>
-            </Link>
+              <span>{hasInAppHistory ? "Back" : "R3 Overview"}</span>
+            </button>
           </div>
         </div>
 
