@@ -16,7 +16,7 @@ def normalize_claim(claim):
     claim = unicodedata.normalize("NFKC", claim)
     claim = claim.casefold()
 
-    claim = re.sub(r"[!?à¥¤]+", " ", claim)
+    claim = re.sub(r"[!?।]+", " ", claim)
     claim = re.sub(r"\s+", " ", claim)
 
     claim = claim.strip(" .")
@@ -134,3 +134,5 @@ def detect_repeated_claims(records):
         key=lambda item: item["occurrence_count"],
         reverse=True
     )
+
+
