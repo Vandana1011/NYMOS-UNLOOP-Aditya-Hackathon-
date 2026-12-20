@@ -139,3 +139,73 @@ def test_summary_rejects_invalid_investigation_id():
 def test_summary_rejects_invalid_response_type():
     with pytest.raises(TypeError):
         save_extraction_summary(1, "invalid response")
+
+
+def test_generate_evidence_id_is_unique():
+    from backend.engines.investigation.adapter import generate_evidence_id
+
+    first = generate_evidence_id()
+    second = generate_evidence_id()
+
+    assert first.startswith("ev_")
+    assert second.startswith("ev_")
+    assert first != second
+
+
+def test_build_evidence_rejects_empty_evidence_type():
+    with pytest.raises(ValueError):
+        build_evidence("", "user_input", "Test Product", "Test evidence")
+
+
+def test_build_evidence_rejects_empty_source_type():
+    with pytest.raises(ValueError):
+        build_evidence("product", "", "Test Product", "Test evidence")
+
+
+def test_build_evidence_rejects_empty_source_title():
+    with pytest.raises(ValueError):
+        build_evidence("product", "user_input", "", "Test evidence")
+
+
+def test_register_evidence_rejects_invalid_evidence_type():
+    with pytest.raises(ValueError):
+        register_evidence_record({}, 1)
+
+
+def test_register_evidence_rejects_invalid_investigation_id():
+    evidence = build_evidence("product", "user_input", "Test Product", "Test evidence")
+    with pytest.raises(ValueError):
+        register_evidence_record(evidence, 0)
+
+
+def test_register_evidence_rejects_invalid_product_id():
+    evidence = build_evidence("product", "user_input", "Test Product", "Test evidence")
+    with pytest.raises(ValueError):
+        register_evidence_record(evidence, 1, product_id=0)
+
+
+def test_register_evidence_maps_non_synthetic_flag(monkeypatch):
+    from types import ModuleType
+    from unittest.mock import Mock
+    import sys
+
+    fake_repository = ModuleType("backend.knowledge_base.evidence_repository")
+    fake_repository.register_evidence = Mock(return_value="MOCK_SUCCESS")
+
+    monkeypatch.setitem(
+        sys.modules,
+        "backend.knowledge_base.evidence_repository",
+        fake_repository,
+    )
+
+    evidence = build_evidence(
+        "product", "user_input", "Test Product", "Real observation",
+        synthetic=False,
+    )
+
+    register_evidence_record(evidence, 1)
+
+    kwargs = fake_repository.register_evidence.call_args.kwargs
+    assert kwargs["is_demo"] is False
+    assert kwargs["metadata"]["synthetic"] is False
+
