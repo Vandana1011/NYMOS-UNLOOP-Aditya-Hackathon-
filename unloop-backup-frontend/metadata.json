@@ -1,0 +1,8 @@
+{
+  "name": "Remix UNLOOP — Digital Influence Investigation \u0026 Protection System",
+  "description": "Understand the persuasion behind every promotion. Investigate advertisements, uncover influence techniques, explore supporting evidence, and make informed purchasing decisions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

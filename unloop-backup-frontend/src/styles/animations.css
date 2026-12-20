@@ -1,0 +1,72 @@
+/* Subtle compositor-only motion keyframes with strict reduced-motion fallback */
+
+@keyframes unloop-gentle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes unloop-navbar-fade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-gentle-float {
+  animation: unloop-gentle-float 2.6s ease-in-out infinite;
+}
+
+.animate-navbar-enter {
+  animation: unloop-navbar-fade 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.roadmap-stage-copy {
+  transition:
+    opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes unloop-radar-pulse {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.06);
+  }
+}
+
+.animate-radar-pulse {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: unloop-radar-pulse 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .animate-gentle-float,
+  .animate-navbar-enter,
+  .animate-radar-pulse {
+    animation: none !important;
+  }
+
+  .roadmap-stage-copy {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

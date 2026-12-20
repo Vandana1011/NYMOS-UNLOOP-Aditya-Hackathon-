@@ -1,0 +1,20 @@
+/* Responsive editorial adjustments across desktop, tablet, and 360px mobile screens */
+
+@media (max-width: 767px) {
+  .unloop-hero-section {
+    padding-top: 1.75rem;
+    padding-bottom: 1.75rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .unloop-hero-headline {
+    font-size: 1.9rem;
+    line-height: 1.16;
+  }
+
+  .unloop-wordmark {
+    font-size: 2.15rem;
+    letter-spacing: 0.2em;
+  }
+}

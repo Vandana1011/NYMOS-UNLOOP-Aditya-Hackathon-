@@ -1,0 +1,70 @@
+/* UNLOOP design tokens and foundational editorial typography rules */
+
+:root {
+  --color-ivory: #f8f4ee;
+  --color-burgundy: #681332;
+  --color-burgundy-dark: #4e0e26;
+  --color-muted-rose: #b85c7c;
+  --color-dusty-pink: #eed6df;
+  --color-plum-black: #251c21;
+  --color-mauve: #78656e;
+  --color-warm-white: #fffcf9;
+  --color-pale-rose: #e5d5da;
+
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    color: var(--color-plum-black);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-plum-black);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    outline-color: var(--color-burgundy);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-burgundy);
+    outline-offset: 3px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-body {
+  font-family: var(--font-sans);
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #251c21 !important;
+  }
+}
