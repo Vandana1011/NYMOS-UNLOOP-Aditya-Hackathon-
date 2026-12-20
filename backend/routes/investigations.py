@@ -59,7 +59,7 @@ def create_investigation(
             {
                 "user_id": current_user["user_id"],
                 "product_name": investigation.product_name,
-                "product_url": investigation.product_url,
+                "product_url": str(investigation.product_url) if investigation.product_url else None,
                 "claim_text": investigation.claim_text,
                 "out_id": investigation_id_var
             }

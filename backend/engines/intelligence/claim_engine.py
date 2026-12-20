@@ -15,14 +15,14 @@ DISCLAIMER = 'UNLOOP provides informational evidence analysis, not product certi
 
 claim_patterns = {'clinical_claim': 'clinically\\s+(?:proven|tested)|clinical\\s+studies', 'dermatological_claim': 'dermatologically\\s+tested|dermatologist\\s+(?:approved|recommended)', 'ingredient_claim': '\\bcontains\\b|\\bingredients?\\b|\\bformulated with\\b', 'certification_claim': 'fssai\\s+(?:approved|certified|licensed)|government\\s+approved', 'natural_claim': '\\b100\\s*%\\s*natural\\b|\\bchemical[\\s-]*free\\b|\\borganic\\b', 'performance_claim': '\\breduces\\b|\\bimproves\\b|\\bguaranteed results\\b'}
 
-class ClaimStatus(str, Enum):
 
+class ClaimStatus(str, Enum):
     SUPPORTED = "supported_by_evidence"
     NEEDS_VERIFICATION = "needs_verification"
     LIKELY_MISLEADING = "likely_misleading"
 
-class ReasonCode(str, Enum):
 
+class ReasonCode(str, Enum):
     EVIDENCE_SUPPORTS = "evidence_supports_claim"
     NO_EVIDENCE = "no_evidence_found"
     INSUFFICIENT_INFORMATION = "insufficient_information"
@@ -32,8 +32,8 @@ class ReasonCode(str, Enum):
     IDENTITY_MISMATCH = "product_identity_mismatch"
     APPLICABILITY_UNCERTAIN = "applicability_uncertain"
 
-class ProductContext(BaseModel):
 
+class ProductContext(BaseModel):
     product_name: Optional[str] = None
     brand: Optional[str] = None
     category: Optional[str] = None
@@ -41,13 +41,12 @@ class ProductContext(BaseModel):
     barcode: Optional[str] = None
     fssai_license: Optional[str] = None
 
-class ClaimAnalysisResponse(BaseModel):
 
+class ClaimAnalysisResponse(BaseModel):
     claim_id: str
     original_claim: str
     normalized_claim: str
     claim_type: str
-
     product_context: ProductContext
 
     claim_status: ClaimStatus
@@ -60,13 +59,9 @@ class ClaimAnalysisResponse(BaseModel):
     )
 
     evidence_ids: list[str] = Field(default_factory=list)
-
     explanation: str
-
     contradictions: list[str] = Field(default_factory=list)
-
     missing_information: list[str] = Field(default_factory=list)
-
     recommended_actions: list[str] = Field(default_factory=list)
 
     requires_additional_input: bool
@@ -76,11 +71,10 @@ class ClaimAnalysisResponse(BaseModel):
     ] = "pending"
 
     is_demo: bool = False
-
     disclaimer: str = DISCLAIMER
 
-class ProductEvidence(BaseModel):
 
+class ProductEvidence(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     evidence_id: str
@@ -121,22 +115,21 @@ class ProductEvidence(BaseModel):
 
     is_demo: bool = False
 
-def identify_claim_type(claim_text):
 
+def identify_claim_type(claim_text):
     expansion = expand_query(claim_text)
 
     if expansion["matched_rules"]:
         return expansion["matched_rules"][0]
 
     for claim_type, pattern in claim_patterns.items():
-
         if re.search(pattern, claim_text, re.IGNORECASE):
             return claim_type
 
     return "general_claim"
 
-def retrieve_claim_context(claim_text, product_context):
 
+def retrieve_claim_context(claim_text, product_context):
     context = ProductContext.model_validate(product_context)
 
     claim_type = identify_claim_type(claim_text)
@@ -166,8 +159,8 @@ def retrieve_claim_context(claim_text, product_context):
         "evidence": response["results"]
     }
 
-def compare_nutrition_claim(claim_type, product_evidence, regulatory_evidence):
 
+def compare_nutrition_claim(claim_type, product_evidence, regulatory_evidence):
     result = {
         "comparison_status": "insufficient_information",
         "observed_value": None,
@@ -206,23 +199,19 @@ def compare_nutrition_claim(claim_type, product_evidence, regulatory_evidence):
     reference = None
 
     for record in regulatory_evidence:
-
         if record["source_authority"] != "FSSAI":
             continue
 
         text = record["passage_text"]
 
         if claim_type == "sugar_free":
-
             match = re.search(
                 r"Free\s+The product contains not more than\s+"
                 r"(\d+(?:\.\d+)?)\s*g of sugars per 100 g",
                 text,
                 re.IGNORECASE
             )
-
         else:
-
             match = re.search(
                 r"Sugars\s+Low\s+The product contains not more than\s*-?\s*"
                 r"(\d+(?:\.\d+)?)\s*g of sugars per 100 g for solids,\s*"
@@ -232,7 +221,6 @@ def compare_nutrition_claim(claim_type, product_evidence, regulatory_evidence):
             )
 
         if match:
-
             reference = record
 
             if claim_type == "sugar_free":
@@ -260,25 +248,23 @@ def compare_nutrition_claim(claim_type, product_evidence, regulatory_evidence):
     })
 
     if observed > limit:
-
         result["comparison_status"] = "potential_contradiction"
 
         result["contradictions"].append(
             f"Declared sugars: {observed} g per {basis}; "
             f"retrieved reference limit: {limit} g per {basis}."
         )
-
     else:
         result["comparison_status"] = "consistent_with_reference"
 
     return result
+
 
 def classify_nutrition_result(
     comparison,
     product_evidence,
     regulatory_evidence
 ):
-
     status = ClaimStatus.NEEDS_VERIFICATION
     reason = ReasonCode.INSUFFICIENT_INFORMATION
 
@@ -306,7 +292,6 @@ def classify_nutrition_result(
     )
 
     if comparison_status == "identity_uncertain":
-
         reason = (
             ReasonCode.IDENTITY_MISMATCH
             if product_evidence.identity_match == "mismatch"
@@ -317,7 +302,6 @@ def classify_nutrition_result(
         "potential_contradiction",
         "consistent_with_reference"
     ]:
-
         if not product_verified:
             missing.append(
                 "Verified product label and variant identity"
@@ -329,17 +313,12 @@ def classify_nutrition_result(
             )
 
         if product_verified and reference_verified:
-
             if comparison_status == "potential_contradiction":
-
                 status = ClaimStatus.LIKELY_MISLEADING
                 reason = ReasonCode.EVIDENCE_CONTRADICTS
-
             else:
-
                 status = ClaimStatus.SUPPORTED
                 reason = ReasonCode.EVIDENCE_SUPPORTS
-
         else:
             reason = ReasonCode.APPLICABILITY_UNCERTAIN
 
@@ -352,12 +331,12 @@ def classify_nutrition_result(
         "requires_additional_input": bool(missing)
     }
 
+
 def analyze_claim(
     claim_text,
     product_context,
     extracted_evidence=None
 ):
-
     if not isinstance(claim_text, str) or not claim_text.strip():
         raise ValueError("Claim text cannot be empty")
 
@@ -391,7 +370,23 @@ def analyze_claim(
 
     verification_status = "pending"
 
-    if evidence_context["retrieval_status"] == "no_results":
+    retrieval_status = evidence_context["retrieval_status"]
+
+    # Handle retrieval service failure separately.
+    if retrieval_status == "source_unavailable":
+
+        reason = ReasonCode.SOURCE_UNAVAILABLE
+
+        explanation = (
+            "Regulatory evidence retrieval is temporarily "
+            "unavailable. Please retry later."
+        )
+
+        missing.append(
+            "Regulatory evidence retrieval service"
+        )
+
+    elif retrieval_status == "no_results":
 
         reason = ReasonCode.NO_EVIDENCE
 
@@ -407,14 +402,12 @@ def analyze_claim(
         ]
 
         if not nutrition_records:
-
             missing.append(
                 "Nutrition label showing total sugars "
                 "per 100 g or 100 ml"
             )
 
         elif len(nutrition_records) > 1:
-
             reason = ReasonCode.CONFLICTING_EVIDENCE
 
             missing.append(
@@ -422,7 +415,6 @@ def analyze_claim(
             )
 
         else:
-
             nutrition = nutrition_records[0]
 
             comparison = compare_nutrition_claim(
@@ -446,7 +438,6 @@ def analyze_claim(
             evidence_ids.append(nutrition.evidence_id)
 
             if comparison["regulatory_evidence_id"]:
-
                 evidence_ids.append(
                     comparison["regulatory_evidence_id"]
                 )
@@ -477,7 +468,6 @@ def analyze_claim(
                 verification_status = "verified"
 
     else:
-
         missing.append(
             "Claim-specific supporting product evidence "
             "and applicability assessment"
@@ -503,22 +493,25 @@ def analyze_claim(
         ],
         requires_additional_input=bool(missing),
         verification_status=verification_status,
-        is_demo=any(
-            item.is_demo for item in product_records
+        is_demo=(
+            any(item.is_demo for item in product_records)
+            or any(
+                bool(item.get("is_demo", False))
+                for item in regulatory_records
+            )
         )
     )
 
     return response.model_dump(mode="json")
 
-def validate_llm_explanation(text, claim_result):
 
+def validate_llm_explanation(text, claim_result):
     issues = []
 
     if not text or not text.strip():
         issues.append("Empty explanation")
 
     if claim_result["claim_status"] == "needs_verification":
-
         unsafe_patterns = [
             r"\bthe product contains\b",
             r"\bthe product actually contains\b",
@@ -530,7 +523,6 @@ def validate_llm_explanation(text, claim_result):
         ]
 
         for pattern in unsafe_patterns:
-
             if re.search(pattern, text, re.IGNORECASE):
                 issues.append(
                     f"Unsafe wording detected: {pattern}"

@@ -1,274 +1,185 @@
 
-import os
-import json
+import logging
 import re
-import numpy as np
-import pandas as pd
-import torch
 
-from pathlib import Path
-from datetime import datetime, timezone
-from functools import lru_cache
-from sentence_transformers import SentenceTransformer
-from sklearn.feature_extraction.text import TfidfVectorizer
-
-model_name = "intfloat/multilingual-e5-small"
-
-@lru_cache(maxsize=1)
-def load_resources():
-
-    rag_path = Path(os.environ["UNLOOP_RAG_PATH"])
-
-    with open(
-        rag_path / "retrieval_metadata.json",
-        encoding="utf-8"
-    ) as f:
-        metadata = json.load(f)
-
-    retrieval_df = pd.DataFrame(metadata)
-
-    knowledge_embeddings = np.load(
-        rag_path / "knowledge_embeddings.npy",
-        allow_pickle=False
-    )
-
-    with open(
-        rag_path / "embedding_config.json",
-        encoding="utf-8"
-    ) as f:
-        config = json.load(f)
-
-    if retrieval_df["evidence_id"].tolist() != config["evidence_ids"]:
-        raise ValueError("Evidence ID alignment failed")
-
-    if knowledge_embeddings.shape != (len(retrieval_df), 384):
-        raise ValueError("Invalid embedding shape")
-
-    if knowledge_embeddings.dtype != np.float32:
-        raise ValueError("Invalid embedding datatype")
-
-    torch.set_num_threads(2)
-
-    embedding_model = SentenceTransformer(
-        model_name,
-        device="cpu"
-    )
-
-    embedding_model.max_seq_length = 512
-
-    keyword_vectorizer = TfidfVectorizer(
-        lowercase=True,
-        ngram_range=(1, 2),
-        sublinear_tf=True,
-        max_features=30000,
-        norm="l2"
-    )
-
-    keyword_matrix = keyword_vectorizer.fit_transform(
-        retrieval_df["passage_text"]
-    )
-
-    return (
-        retrieval_df,
-        knowledge_embeddings,
-        embedding_model,
-        keyword_vectorizer,
-        keyword_matrix
-    )
+from backend.knowledge_base.hybrid_search import hybrid_search
+from backend.knowledge_base.vector_search import MODEL_NAME
 
 
-def embed_documents(texts):
+logger = logging.getLogger(__name__)
 
-    model = load_resources()[2]
-
-    return model.encode(
-        ["passage: " + text for text in texts],
-        normalize_embeddings=True,
-        convert_to_numpy=True,
-        batch_size=8
-    ).astype(np.float32)
+EMBEDDING_DIMENSION = 384
+VECTOR_DTYPE = "FLOAT32"
+SIMILARITY_METRIC = "cosine"
 
 
-def embed_query(query):
+# Preserve Samrin's multilingual claim query expansion.
+query_expansion_rules = {
+    "sugar_free": {
+        "pattern": (
+            r"sugar[\s-]*free|zero sugars?|"
+            r"చక్కెర లేని|షుగర్-ఫ్రీ|शुगर-फ्री|चीनी रहित"
+        ),
+        "expansion": (
+            "Sugars Free nutrient content claim. "
+            "Maximum permitted sugars per 100 solids "
+            "or 100 ml liquids. Schedule I."
+        ),
+    },
+    "no_added_sugar": {
+        "pattern": (
+            r"no added sugars?|without added sugars?|"
+            r"చక్కెర జోడించని|చక్కెర కలపని|"
+            r"बिना अतिरिक्त चीनी|बिना चीनी मिलाए"
+        ),
+        "expansion": (
+            "Non-addition of sugars. Added sugars, "
+            "ingredients and naturally occurring sugars."
+        ),
+    },
+    "low_sugar": {
+        "pattern": (
+            r"low sugars?|తక్కువ చక్కెర|"
+            r"कम चीनी|कम शुगर"
+        ),
+        "expansion": (
+            "Sugars Low nutrient content claim. "
+            "Sugar content per 100 g or 100 ml. Schedule I."
+        ),
+    },
+}
 
-    model = load_resources()[2]
-
-    return model.encode(
-        ["query: " + query.strip()],
-        normalize_embeddings=True,
-        convert_to_numpy=True
-    ).astype(np.float32)[0]
-
-
-query_expansion_rules = {'sugar_free': {'pattern': '\\bsugar[\\s\\-]*free\\b|\\bzero sugars?\\b|చక్కెర\\s*లేని|షుగర్[\\s\\-]*ఫ్రీ|शुगर[\\s\\-]*फ्री|चीनी\\s*रहित', 'expansion': 'Sugars Free nutrient content claim. Maximum permitted sugars per 100 g solids or 100 ml liquids. Schedule I.'}, 'no_added_sugar': {'pattern': '\\bno added sugars?\\b|\\bwithout added sugars?\\b|చక్కెర\\s*జోడించని|చక్కెర\\s*కలపని|बिना\\s*अतिरिक्त\\s*चीनी|बिना\\s*चीनी\\s*मिलाए', 'expansion': 'Non-addition of sugars. Added sugars, ingredients and naturally occurring sugars.'}, 'low_sugar': {'pattern': '\\blow[\\s\\-]*sugars?\\b|తక్కువ\\s*చక్కెర|कम\\s*चीनी|कम\\s*शुगर', 'expansion': 'Sugars Low nutrient content claim. Sugar content per 100 g or 100 ml. Schedule I.'}}
 
 def expand_query(query):
+    """
+    Expand a user query using multilingual claim patterns.
+    This function does not require database access.
+    """
+    if not isinstance(query, str) or not query.strip():
+        raise ValueError("Query must be a non-empty string.")
 
-    expanded_parts = [query.strip()]
+    original_query = query.strip()
+    expanded_parts = [original_query]
     matched_rules = []
 
     for rule_name, rule in query_expansion_rules.items():
-
-        if re.search(rule["pattern"], query, re.IGNORECASE):
-
-            expanded_parts.append(rule["expansion"])
+        if re.search(rule["pattern"], original_query, re.IGNORECASE):
             matched_rules.append(rule_name)
+            expanded_parts.append(rule["expansion"])
 
     return {
-        "original_query": query,
+        "original_query": original_query,
         "expanded_query": " ".join(expanded_parts),
-        "matched_rules": matched_rules
+        "matched_rules": matched_rules,
     }
 
 
 def filtered_hybrid_search(query, top_k=5, filters=None):
+    """
+    Search the Oracle evidence knowledge base using hybrid retrieval.
 
+    Demo evidence is excluded from normal application retrieval.
+    """
     if not isinstance(query, str) or not query.strip():
-        raise ValueError("Query cannot be empty")
+        raise ValueError("Query must be a non-empty string.")
 
-    (
-        retrieval_df,
-        knowledge_embeddings,
-        embedding_model,
-        keyword_vectorizer,
-        keyword_matrix
-    ) = load_resources()
+    if not isinstance(top_k, int) or isinstance(top_k, bool) or top_k < 1:
+        raise ValueError("top_k must be a positive integer.")
 
-    mask = np.ones(len(retrieval_df), dtype=bool)
-
-    allowed_filters = [
-        "product_category",
-        "source_authority",
-        "source_type",
-        "topic",
-        "verification_status"
-    ]
-
-    for field, value in (filters or {}).items():
-
-        if field not in allowed_filters:
-            raise ValueError(f"Unsupported filter: {field}")
-
-        values = value if isinstance(value, list) else [value]
-
-        mask &= retrieval_df[field].isin(values).to_numpy()
-
-    indices = np.flatnonzero(mask)
-
-    if len(indices) == 0:
-        return pd.DataFrame()
-
-    query_vector = embedding_model.encode(
-        ["query: " + query.strip()],
-        normalize_embeddings=True,
-        convert_to_numpy=True
-    ).astype(np.float32)[0]
-
-    semantic_scores = knowledge_embeddings[indices] @ query_vector
-
-    keyword_query = keyword_vectorizer.transform([query])
-
-    keyword_scores = (
-        keyword_matrix[indices] @ keyword_query.T
-    ).toarray().ravel()
-
-    fused_scores = np.zeros(len(indices))
-
-    for rank, i in enumerate(
-        np.argsort(-semantic_scores), start=1
-    ):
-        fused_scores[i] += 1 / (60 + rank)
-
-    for rank, i in enumerate(
-        np.argsort(-keyword_scores), start=1
-    ):
-        if keyword_scores[i] > 0:
-            fused_scores[i] += 1 / (60 + rank)
-
-    results = retrieval_df.iloc[indices].copy()
-
-    results["similarity_score"] = semantic_scores
-    results["keyword_score"] = keyword_scores
-    results["hybrid_score"] = fused_scores
-
-    return results.sort_values(
-        "hybrid_score", ascending=False
-    ).head(top_k).reset_index(drop=True)
+    return hybrid_search(
+        query=query.strip(),
+        top_k=top_k,
+        include_demo=False,
+        filters=filters,
+    )
 
 
 def intelligent_search(query, top_k=5, filters=None):
-
-    if not isinstance(query, str) or not query.strip():
-        raise ValueError("Query cannot be empty")
-
-    if not isinstance(top_k, int) or top_k < 1:
-        raise ValueError("top_k must be a positive integer")
-
+    """
+    Expand the query, apply claim-related filters, and run hybrid search.
+    """
     expansion = expand_query(query)
 
     active_filters = dict(filters or {})
 
+    # Claim-related food queries default to the food category.
+    # An explicitly supplied category is never overwritten.
     if expansion["matched_rules"]:
         active_filters.setdefault("product_category", "food")
 
-    results = filtered_hybrid_search(
-        expansion["expanded_query"],
+    search_response = filtered_hybrid_search(
+        query=expansion["expanded_query"],
         top_k=top_k,
-        filters=active_filters
+        filters=active_filters,
     )
 
     return {
-        "original_query": query,
+        "original_query": expansion["original_query"],
         "expanded_query": expansion["expanded_query"],
         "matched_rules": expansion["matched_rules"],
         "applied_filters": active_filters,
-        "total_results": len(results),
-        "results": results
+        "total_results": search_response.get("total_results", 0),
+        "results": search_response.get("results", []),
+        "error": search_response.get("error"),
     }
 
 
 def retrieve_evidence(query, top_k=5, filters=None):
+    """
+    Oracle-backed replacement for Samrin's local-file RAG retrieval.
 
-    response = intelligent_search(
-        query,
-        top_k=top_k,
-        filters=filters
-    )
+    Keeps the response structure expected by claim_engine.py.
+    """
+    try:
+        response = intelligent_search(
+            query=query,
+            top_k=top_k,
+            filters=filters,
+        )
 
-    results = response["results"]
-    evidence_records = []
+        results = []
 
-    retrieved_at = datetime.now(timezone.utc).isoformat()
+        for item in response.get("results", []):
+            results.append({
+                "evidence_id": item.get("evidence_id"),
+                "passage_text": item.get("passage_text"),
+                "source_title": item.get("source_title"),
+                "source_authority": item.get("source_authority"),
+                "source_type": item.get("source_type"),
+                "source_url": item.get("source_url"),
+                "page_number": item.get("page_number"),
+                "similarity_score": item.get("similarity_score"),
+                "product_category": item.get("product_category"),
+                "topic": item.get("topic"),
+                "effective_date": item.get("effective_date"),
+                "retrieved_at": item.get("retrieved_at"),
+                "verification_status": item.get("verification_status"),
+                "is_demo": bool(item.get("is_demo", False)),
+            })
 
-    for _, row in results.iterrows():
+        return {
+            "query": query,
+            "retrieval_status": "success" if results else "no_results",
+            "embedding_model": MODEL_NAME,
+            "embedding_dimension": EMBEDDING_DIMENSION,
+            "vector_dtype": VECTOR_DTYPE,
+            "similarity_metric": SIMILARITY_METRIC,
+            "total_results": len(results),
+            "results": results,
+            "error": response.get("error"),
+        }
 
-        evidence_records.append({
-            "evidence_id": row["evidence_id"],
-            "passage_text": row["passage_text"],
-            "source_title": row["source_title"],
-            "source_authority": row["source_authority"],
-            "source_type": row["source_type"],
-            "source_url": row["source_url"] if pd.notna(row["source_url"]) else None,
-            "page_number": int(row["page_number"]) if pd.notna(row["page_number"]) else None,
-            "similarity_score": float(row["similarity_score"]),
-            "product_category": row["product_category"] if pd.notna(row["product_category"]) else None,
-            "topic": row["topic"],
-            "effective_date": row["effective_date"] if pd.notna(row["effective_date"]) else None,
-            "retrieved_at": retrieved_at,
-            "verification_status": row["verification_status"],
-            "is_demo": bool(row["is_demo"])
-        })
+    except Exception:
+        logger.exception("Oracle evidence retrieval failed.")
 
-    return {
-        "query": query,
-        "retrieval_status": (
-            "success" if evidence_records else "no_results"
-        ),
-        "embedding_model": model_name,
-        "embedding_dimension": 384,
-        "vector_dtype": "FLOAT32",
-        "similarity_metric": "cosine",
-        "total_results": len(evidence_records),
-        "results": evidence_records,
-        "error": None
-    }
+        return {
+            "query": query,
+            "retrieval_status": "source_unavailable",
+            "embedding_model": MODEL_NAME,
+            "embedding_dimension": EMBEDDING_DIMENSION,
+            "vector_dtype": VECTOR_DTYPE,
+            "similarity_metric": SIMILARITY_METRIC,
+            "total_results": 0,
+            "results": [],
+            "error": "Evidence retrieval is currently unavailable.",
+        }

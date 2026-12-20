@@ -1,0 +1,42 @@
+{
+  "demo": true,
+  "product": {
+    "name": "Demo product — replace with investigation input",
+    "currency": "₹",
+    "originalPrice": 1999,
+    "offerPrice": 1499,
+    "discountLabel": "Illustrative offer",
+    "offerDetails": "Demonstration content only. These product details are not sourced from a live listing."
+  },
+  "influenceScore": {
+    "value": 72,
+    "explanation": "Illustrative score for UI development only. The production score must come from the investigation engine.",
+    "contributingTechniques": [
+      { "name": "Urgency", "contribution": 30 },
+      { "name": "Scarcity", "contribution": 24 },
+      { "name": "Social proof", "contribution": 18 }
+    ]
+  },
+  "psychologicalInsights": [
+    { "type": "Urgency", "level": "Demo", "description": "The phrase 'limited time' can create pressure to act quickly.", "triggerWords": ["limited time"] },
+    { "type": "Scarcity", "level": "Demo", "description": "The phrase 'only a few left' can suggest restricted availability.", "triggerWords": ["only a few left"] },
+    { "type": "FOMO", "level": "Demo", "description": "The phrase 'don't miss out' can appeal to fear of missing an opportunity.", "triggerWords": ["don't miss out"] },
+    { "type": "Social proof", "level": "Demo", "description": "The phrase 'bestseller' may use popularity as persuasion.", "triggerWords": ["bestseller"] },
+    { "type": "Emotional appeal", "level": "Demo", "description": "The phrase 'you deserve it' can connect a purchase to emotion.", "triggerWords": ["you deserve it"] },
+    { "type": "Fake discount", "level": "Demo", "description": "A displayed 'was' price should be checked against reliable price history.", "triggerWords": ["was"] }
+  ],
+  "claims": [
+    { "id": "claim-1", "claim": "Example: reduces visible signs in seven days", "status": "verify", "explanation": "Demonstration claim. No product-specific evidence has been connected.", "evidence": null, "sourceUrl": null },
+    { "id": "claim-2", "claim": "Example: dermatologist tested", "status": "verify", "explanation": "A supporting test report or manufacturer source would be needed.", "evidence": null, "sourceUrl": null },
+    { "id": "claim-3", "claim": "Example: 50% off", "status": "verify", "explanation": "A reliable reference price or price history is needed to verify the discount.", "evidence": null, "sourceUrl": null }
+  ],
+  "ingredientComparison": [
+    { "id": "ingredient-1", "advertisedClaim": "Example: contains botanical extract", "labelInformation": null, "status": "verify" },
+    { "id": "ingredient-2", "advertisedClaim": "Example: fragrance-free", "labelInformation": null, "status": "verify" }
+  ],
+  "reviewIntelligence": {
+    "positiveFeedback": "Unavailable in demo data. Connect a verified review source to populate this section.",
+    "commonComplaints": "Unavailable in demo data. No customer complaints are being inferred.",
+    "sentimentSummary": "No review sample has been analysed."
+  }
+}

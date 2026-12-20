@@ -1,0 +1,627 @@
+/* Original editorial hero + crisp non-distorting winding roadmap */
+
+.home-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: #f8f4ee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px 24px 0;
+  overflow-x: clip;
+}
+
+.home-lang-float {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 40;
+}
+
+.home-hero-band {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px 16px 0;
+  border-top: 2px solid #d5b2bf;
+  border-left: 2px solid #d5b2bf;
+  border-right: 2px solid #d5b2bf;
+  border-bottom: 4px solid #b85c7c;
+  border-radius: 18px 18px 0 0;
+  background: #f8f4ee;
+}
+
+.home-hero {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0 auto;
+  padding: 28px 16px 40px;
+  box-sizing: border-box;
+}
+
+.home-logo-art {
+  width: min(100%, 760px);
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 24px;
+}
+
+.home-hero h1 {
+  max-width: 780px;
+  margin: 0;
+  color: #21191d;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.16;
+}
+
+.home-tagline {
+  color: #62565d;
+  font-size: 17px;
+  margin: 18px 0 30px;
+  max-width: 60ch;
+}
+
+.home-auth-options {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.home-login-button,
+.home-signup-button {
+  min-width: 140px;
+  padding: 14px 28px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.home-login-button {
+  color: #681332;
+  border: 1.5px solid #681332;
+  background: transparent;
+}
+
+.home-signup-button {
+  color: #ffffff;
+  background: #681332;
+  border: 1.5px solid #681332;
+}
+
+.home-login-button:hover,
+.home-signup-button:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* UNLOOP journey roadmap */
+
+.journey-section {
+  width: 100%;
+  background: #f8f4ee;
+  color: #251c21;
+  padding: 105px 24px 85px;
+  overflow-x: clip;
+}
+
+.journey-heading {
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto 48px;
+  position: relative;
+  z-index: 2;
+}
+
+.journey-eyebrow {
+  color: #b85c7c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin: 0 0 18px;
+}
+
+.journey-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.2;
+  margin: 0;
+  color: #251c21;
+}
+
+/* Container gives breathing room on left & right so circular nodes never clip */
+.roadmap-layout {
+  width: min(100%, 960px);
+  height: 1180px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.roadmap-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.roadmap-track {
+  fill: none;
+  stroke: #eed6df;
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.roadmap-progress {
+  fill: none;
+  stroke: #b85c7c;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.roadmap-particle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.roadmap-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* Position each step as an exact 0x0 anchor point on its SVG inflection point */
+.journey-step {
+  position: absolute;
+  top: var(--node-y);
+  left: var(--node-x);
+  width: 0;
+  height: 0;
+  z-index: 3;
+}
+
+.journey-node-anchor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+  z-index: 6;
+}
+
+/* True circle (never distorted into an oval!) with icon perfectly centered */
+.journey-icon-ring {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 2.5px solid #b85c7c;
+  padding: 6px;
+  background: #f8f4ee;
+  box-shadow: 0 8px 22px -10px rgba(104, 19, 50, 0.25);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+}
+
+.journey-icon-circle {
+  width: 100%;
+  height: 100%;
+  background: #681332;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.roadmap-icon-art {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+/* Place text neatly beside the circle in the wide open inner channel,
+   with a subtle solid ivory surface behind it so the curve NEVER covers text */
+.journey-step-copy {
+  position: absolute;
+  top: 0;
+  transform: translateY(-50%);
+  width: clamp(220px, 32vw, 320px);
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(248, 244, 238, 0.96);
+  box-shadow: 0 6px 20px -14px rgba(37, 28, 33, 0.14);
+  z-index: 5;
+}
+
+.journey-step-left .journey-step-copy {
+  left: 62px;
+  text-align: left;
+}
+
+.journey-step-right .journey-step-copy {
+  right: 62px;
+  text-align: right;
+}
+
+.journey-step-copy h3 {
+  color: #681332;
+  font-family: Georgia, serif;
+  font-size: clamp(24px, 3vw, 32px);
+  margin: 0 0 6px;
+  line-height: 1.15;
+}
+
+.journey-description {
+  color: #251c21;
+  font-size: 16px;
+  margin: 0 0 8px;
+  line-height: 1.45;
+}
+
+.journey-details {
+  color: #b85c7c;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.25px;
+  margin: 0;
+}
+
+.journey-closing {
+  text-align: center;
+  max-width: 760px;
+  margin: 48px auto 0;
+}
+
+.journey-closing h2 {
+  color: #681332;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 43px);
+  margin: 0 0 14px;
+}
+
+.journey-closing p {
+  color: #62565d;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Footer */
+
+.unloop-footer {
+  width: calc(100% + 48px);
+  margin: 0 -24px;
+  background: #251c21;
+  color: #f8f4ee;
+  padding: 65px max(6%, 24px) 22px;
+  box-sizing: border-box;
+}
+
+.footer-main {
+  max-width: 1250px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 42px;
+  padding-bottom: 48px;
+}
+
+.footer-brand img {
+  width: 175px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+
+.footer-brand h2 {
+  color: #eed6df;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  margin: 0 0 9px;
+}
+
+.footer-brand p,
+.footer-credit p {
+  color: #d5c4ca;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.footer-column h3 {
+  color: #eed6df;
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.footer-column a,
+.footer-column button {
+  color: #d5c4ca;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-decoration: none;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.footer-column a:hover,
+.footer-column button:hover {
+  color: #ffffff;
+}
+
+.footer-credit span {
+  color: #b85c7c;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.footer-credit h3 {
+  color: #eed6df;
+  font-size: 19px;
+  letter-spacing: 1px;
+  margin: 12px 0 8px;
+}
+
+.footer-bottom {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding-top: 22px;
+  border-top: 1px solid rgba(238, 214, 223, 0.2);
+  text-align: center;
+  color: #bcaeb4;
+  font-size: 12px;
+}
+
+.legal-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 10, 16, 0.7);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.legal-modal {
+  width: min(100%, 520px);
+  background: #f8f4ee;
+  color: #251c21;
+  border-radius: 14px;
+  padding: 35px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.legal-modal h2 {
+  color: #681332;
+  font-family: Georgia, serif;
+  margin: 0 0 18px;
+}
+
+.legal-modal p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.legal-modal-close {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  border: 0;
+  background: transparent;
+  color: #681332;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .roadmap-layout {
+    width: calc(100% - 28px);
+    height: 1040px;
+  }
+
+  .journey-icon-ring {
+    width: 74px;
+    height: 74px;
+    padding: 5px;
+  }
+
+  .roadmap-icon-art {
+    width: 32px;
+    height: 32px;
+  }
+
+  .journey-step-left .journey-step-copy {
+    left: 52px;
+  }
+
+  .journey-step-right .journey-step-copy {
+    right: 52px;
+  }
+
+  .journey-step-copy {
+    width: clamp(190px, 38vw, 270px);
+  }
+
+  .footer-main {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+  }
+}
+
+/* Mobile — clean vertical track on left, true circular icons centered on track,
+   text cleanly to the right with zero overlap at 360px! */
+@media (max-width: 640px) {
+  .home-page {
+    padding: 12px 12px 0;
+  }
+
+  .home-hero-band {
+    padding: 12px 12px 0;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .home-hero {
+    padding: 44px 10px 28px;
+  }
+
+  .home-lang-float {
+    top: 12px;
+    right: 12px;
+  }
+
+  .home-logo-art {
+    margin-bottom: 18px;
+  }
+
+  .home-tagline {
+    font-size: 15px;
+  }
+
+  .journey-section {
+    padding: 64px 16px 52px;
+  }
+
+  .journey-heading {
+    margin-bottom: 32px;
+  }
+
+  .roadmap-svg {
+    display: none;
+  }
+
+  .roadmap-layout {
+    width: 100%;
+    height: auto;
+    padding: 8px 0;
+  }
+
+  .roadmap-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-left: 82px;
+  }
+
+  /* Continuous straight vertical track running dead-center behind all 4 icons */
+  .roadmap-content::before {
+    content: "";
+    position: absolute;
+    left: 33px;
+    top: 34px;
+    bottom: 34px;
+    width: 8px;
+    border-radius: 999px;
+    background: #eed6df;
+  }
+
+  .journey-step {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: auto;
+    height: auto;
+    display: flex;
+    align-items: center;
+  }
+
+  .journey-node-anchor {
+    position: absolute;
+    left: -82px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+  }
+
+  .journey-icon-ring {
+    width: 68px;
+    height: 68px;
+    padding: 4px;
+  }
+
+  .roadmap-icon-art {
+    width: 30px;
+    height: 30px;
+  }
+
+  .journey-step-copy,
+  .journey-step-left .journey-step-copy,
+  .journey-step-right .journey-step-copy {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+    width: 100%;
+    text-align: left;
+    padding: 12px 14px;
+    background: #f8f4ee;
+    box-shadow: none;
+  }
+
+  .journey-step-copy h3 {
+    font-size: 22px;
+  }
+
+  .journey-description {
+    font-size: 14px;
+  }
+
+  .journey-details {
+    font-size: 12px;
+  }
+
+  .journey-closing {
+    margin-top: 36px;
+  }
+
+  .unloop-footer {
+    width: calc(100% + 24px);
+    margin: 0 -12px;
+    padding: 48px 20px 20px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 20px;
+  }
+
+  .footer-brand,
+  .footer-credit {
+    grid-column: 1 / -1;
+  }
+
+  .footer-brand img {
+    width: 145px;
+  }
+}

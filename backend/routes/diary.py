@@ -58,7 +58,7 @@ def create_diary_entry(
                 "user_id": current_user["user_id"],
                 "exposure_type": entry.exposure_type,
                 "description": entry.description,
-                "source_url": entry.source_url,
+                "source_url": str(entry.source_url) if entry.source_url else None,
                 "out_id": diary_id_var
             }
         )

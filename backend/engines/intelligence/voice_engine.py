@@ -118,5 +118,3 @@ def validate_ai_voice(response):
     output["validation_reason"] = "matches_approved_message"
 
     return output
-
-

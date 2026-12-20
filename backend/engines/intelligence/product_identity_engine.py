@@ -1,3 +1,4 @@
+
 import re
 import uuid
 import unicodedata
@@ -5,8 +6,8 @@ import unicodedata
 from typing import Optional
 from pydantic import BaseModel, Field
 
-class ProductIdentity(BaseModel):
 
+class ProductIdentity(BaseModel):
     product_name: Optional[str] = None
     brand: Optional[str] = None
     category: Optional[str] = None
@@ -22,16 +23,18 @@ class ProductIdentity(BaseModel):
 
     is_demo: bool = False
 
+
 def normalize_identity_text(value):
 
     if value is None:
         return None
 
-    value = unicodedata.normalize("NFKC", value)
+    value = unicodedata.normalize("NFKC", str(value))
     value = value.casefold()
     value = re.sub(r"\s+", " ", value).strip()
 
     return value or None
+
 
 def normalize_product_identity(product):
 
@@ -47,15 +50,16 @@ def normalize_product_identity(product):
     ]
 
     for field in text_fields:
-        data[field] = normalize_identity_text(data[field])
+        data[field] = normalize_identity_text(data.get(field))
 
     data["ingredients"] = [
         normalized
-        for item in data["ingredients"]
+        for item in (data.get("ingredients") or [])
         if (normalized := normalize_identity_text(item)) is not None
     ]
 
     return data
+
 
 def assess_information_availability(product):
 
@@ -81,11 +85,11 @@ def assess_information_availability(product):
     ]
 
     barcode_available = bool(
-        (data.get("barcode") or "").strip()
+        normalize_identity_text(data.get("barcode"))
     )
 
     fssai_available = bool(
-        (data.get("fssai_license") or "").strip()
+        normalize_identity_text(data.get("fssai_license"))
     )
 
     fssai_applicable = data["category"] == "food"
@@ -127,6 +131,7 @@ def assess_information_availability(product):
         "verification_status": "pending",
         "is_demo": product.is_demo
     }
+
 
 def generate_fallback_queries(product):
 
@@ -199,6 +204,7 @@ def generate_fallback_queries(product):
         "is_demo": product.is_demo
     }
 
+
 def compare_product_identity(product, reference):
 
     observed = normalize_product_identity(product)
@@ -257,6 +263,7 @@ def compare_product_identity(product, reference):
         "is_demo": product.is_demo or reference.is_demo
     }
 
+
 def screen_regulatory_evidence(report, category):
 
     category_keywords = {
@@ -278,12 +285,28 @@ def screen_regulatory_evidence(report, category):
         ]
     }
 
+    if not isinstance(report, dict):
+        report = {}
+
+    raw_results = report.get("results", [])
+
+    if not isinstance(raw_results, list):
+        raw_results = []
+
     keywords = category_keywords.get(category, [])
     screened_results = []
 
-    for item in report.get("results", []):
+    for item in raw_results:
 
-        passage = item["passage_text"].casefold()
+        if not isinstance(item, dict):
+            continue
+
+        passage_value = item.get("passage_text")
+        passage = (
+            passage_value.casefold()
+            if isinstance(passage_value, str)
+            else ""
+        )
 
         matched_keywords = [
             keyword for keyword in keywords
@@ -291,24 +314,39 @@ def screen_regulatory_evidence(report, category):
         ]
 
         screened_results.append({
-            "evidence_id": item["evidence_id"],
-            "source_title": item["source_title"],
-            "source_authority": item["source_authority"],
+            "evidence_id": item.get("evidence_id"),
+            "source_title": item.get("source_title"),
+            "source_authority": item.get("source_authority"),
             "source_url": item.get("source_url"),
-            "page_number": item["page_number"],
+            "page_number": item.get("page_number"),
             "matched_keywords": matched_keywords,
             "relevance_status": (
                 "potentially_relevant"
                 if matched_keywords
                 else "relevance_uncertain"
             ),
-            "verification_status": item["verification_status"],
+            "verification_status": item.get(
+                "verification_status", "pending"
+            ),
             "applicability_confirmed": False,
-            "is_demo": item.get("is_demo", False)
+            "is_demo": bool(item.get("is_demo", False))
         })
 
+    retrieval_status = report.get("retrieval_status")
+
+    if retrieval_status not in {"success", "no_results", "error"}:
+
+        if report.get("error"):
+            retrieval_status = "error"
+
+        elif report.get("total_results", len(raw_results)) > 0:
+            retrieval_status = "success"
+
+        else:
+            retrieval_status = "no_results"
+
     return {
-        "retrieval_status": report["retrieval_status"],
+        "retrieval_status": retrieval_status,
         "total_screened": len(screened_results),
         "potentially_relevant_count": sum(
             item["relevance_status"] == "potentially_relevant"
@@ -317,6 +355,7 @@ def screen_regulatory_evidence(report, category):
         "evidence": screened_results,
         "regulatory_compliance_confirmed": False
     }
+
 
 def build_product_identity_report(
     product,

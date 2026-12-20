@@ -1,0 +1,680 @@
+{
+  "common": {"back":"Back"},
+  "demo": {"label":"DEMO DATA — NOT A REAL ANALYSIS"},
+  "results": {"eyebrow":"Investigation overview","title":"Investigation results","subtitle":"Review the signals, claims and context before making your own decision."},
+  "product": {"details":"Product details","originalPrice":"Original price","offerPrice":"Offer price","offerSummary":"Offer overview"},
+  "score": {"eyebrow":"Influence assessment","title":"Influence score","explanation":"Contributing techniques","value":"Influence score: {{score}} out of 100"},
+  "insights": {"eyebrow":"Persuasion patterns","title":"Psychological insights","description":"Potential techniques and the exact words associated with them.","triggers":"Trigger words","detected":"Demo indicator"},
+  "claims": {"eyebrow":"Evidence review","title":"Claim verification","description":"Each claim should be assessed against traceable, relevant sources."},
+  "claim": {"supported":"Supported by Evidence","verify":"Needs Verification","misleading":"Likely Misleading","evidence":"Evidence available","noExplanation":"No explanation available.","viewSource":"View source"},
+  "ingredients": {"eyebrow":"Label review","title":"Ingredient comparison","description":"Compare what the promotion says with information available on the product label.","advertised":"Advertised claim","label":"Product label information","status":"Review status"},
+  "reviews": {"eyebrow":"Customer feedback","title":"Review intelligence","description":"A summary of available customer feedback. No review sample is inferred when data is absent.","positive":"Positive feedback","complaints":"Common complaints","sentiment":"Sentiment summary"},
+  "decision": {"eyebrow":"Take a considered pause","title":"Decision centre","description":"Use the figures as context, not as a recommendation to buy or avoid the product.","calculator":"Offer calculator","quantity":"Quantity","decrease":"Decrease quantity","increase":"Increase quantity","total":"Offer total","calculatorNote":"Calculation uses the displayed offer price only; taxes, delivery and other charges may apply.","neutralTitle":"A neutral decision checklist","neutralMessage":"UNLOOP does not decide whether an offer is right for you. Consider these checks:","checkNeed":"Does this product meet a need you already have?","comparePrice":"Can you verify the price against other sellers or price history?","reviewTerms":"Have you checked the terms, returns and full cost?"},
+  "voice": {"eyebrow":"Accessible summary","title":"Voice companion","description":"Listen to a short summary in your preferred language.","language":"Language","play":"Play","pause":"Pause","replay":"Replay","integrationNote":"Uses your browser’s speech voice when available.","spokenSummary":"This is a demonstration investigation. Review product details, verify claims with reliable sources, and consider whether the offer meets a need before deciding."},
+  "pause": {
+    "title": "Pause before you buy",
+    "message": "The demonstration influence score is above 70. Take time to verify the claims and consider whether the offer meets a need.",
+    "interventionEyebrow": "Vernacular Interrupt Mode",
+    "quickCheckEyebrow": "Quick reflection check",
+    "neutralLead": "Take a calm moment before deciding. You can pause here, save this ad to your diary for later, or continue reviewing the evidence.",
+    "pausedBannerBody": "Paused for reflection. Take all the time you need to review claims and prices before deciding.",
+    "actionPause": "Pause",
+    "actionSaveToDiary": "Save to Diary",
+    "savedToDiary": "Saved to Diary",
+    "savedToDiaryNotice": "This investigation has been saved to your Influence Diary.",
+    "actionContinue": "Continue Anyway"
+  },
+  "previous": {"title":"Previous investigation found","message":"This product appears to have been investigated before. Compare the earlier result before starting a new assessment."},
+  "disclaimer": {"title":"Disclaimer:","message":"UNLOOP provides informational insights, not purchase recommendations. The final decision belongs to the user."},
+  "states": {"loading":"Preparing investigation results…","errorTitle":"Unable to load results","errorMessage":"The results could not be loaded. Please try again.","unavailableTitle":"Data unavailable","unavailableMessage":"This information is not available in the current dataset.","unavailableShort":"Not available","noEvidenceTitle":"No evidence available","noEvidenceMessage":"No verifiable evidence has been supplied for this item. This is not proof that the claim is true or false."},
+  "nav": {
+    "about": "About",
+    "features": "Features",
+    "language": "Language",
+    "login": "Login",
+    "signUp": "Sign Up",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "publicHome": {
+    "hero": {
+      "title": "Break the Algorithm Loop. Reclaim Your Choice.",
+      "subtitle": "UNLOOP investigates digital advertisements with evidence — exposing persuasion tactics, emotional triggers, suspicious discounts, and repeated product exposure before you decide.",
+      "primaryCta": "Get Started",
+      "secondaryCta": "See How It Works",
+      "note": "Informational insights only — never purchase recommendations.",
+      "logoAlt": "Original UNLOOP emblem showing a human silhouette stepping out of a breaking digital infinity loop",
+      "lensLabels": {
+        "claims": "Claim evidence",
+        "psychology": "Persuasion cues",
+        "emotions": "Emotional triggers",
+        "exposure": "Exposure patterns"
+      }
+    },
+    "pillars": {
+      "title": "Four core pillars of clear thinking",
+      "subtitle": "A structured investigation workflow built to replace impulse buying with calm evidence.",
+      "understand": {
+        "title": "Understand",
+        "description": "Decode ad context, product details, extracted claims, and the intent behind the promotion."
+      },
+      "investigate": {
+        "title": "Investigate",
+        "description": "Verify claims against traceable sources, price history, offer terms, and consumer reviews."
+      },
+      "connect": {
+        "title": "Connect",
+        "description": "Spot repeated product exposure and recurring persuasion patterns across ads you log."
+      },
+      "decide": {
+        "title": "Decide",
+        "description": "Take a neutral, pressure-free pause using clear context rather than buy or avoid verdicts."
+      }
+    },
+    "workflow": {
+      "title": "How UNLOOP works",
+      "subtitle": "Move from a rushed ad impression to a structured, evidence-backed review in four steps.",
+      "previewLabel": "Illustrative preview — not live analysis",
+      "steps": {
+        "submit": {
+          "title": "Submit an ad",
+          "description": "Upload a screenshot, paste a product URL, or copy promotional text."
+        },
+        "decode": {
+          "title": "Extract & decode",
+          "description": "Surface claims, pricing offers, urgency cues, and emotional framing."
+        },
+        "verify": {
+          "title": "Verify evidence",
+          "description": "Separate supported facts from unverified or likely misleading claims."
+        },
+        "reflect": {
+          "title": "Review & reflect",
+          "description": "Save reports, track repeat exposure, or listen in your preferred language."
+        }
+      },
+      "sample": {
+        "title": "Structured investigation summary",
+        "supported": "Supported by evidence",
+        "verify": "Needs verification",
+        "misleading": "Likely misleading"
+      }
+    },
+    "features": {
+      "title": "Built for evidence, not guesswork",
+      "subtitle": "Every capability is designed to make marketing persuasion visible and calm to evaluate.",
+      "evidence": {
+        "title": "Evidence-first approach",
+        "description": "Claims are sorted into supported, needs verification, or likely misleading with traceable citations (such as FSSAI, CDSCO, and ASCI rulings). Missing evidence is never labeled false automatically."
+      },
+      "influenceId": {
+        "title": "Psychological Influence ID",
+        "description": "Inspect six persuasion tactics — urgency, scarcity, FOMO, social proof, emotional appeal, and fake discounts — tied directly to the triggering words or visual cues."
+      },
+      "emotional": {
+        "title": "Emotional Appeal Detection",
+        "description": "See how ads frame fear, insecurity, aspiration, belonging, or guilt without diagnosing your personal emotions."
+      },
+      "diary": {
+        "title": "Personal Influence Diary",
+        "description": "Keep a private timeline of ads you voluntarily log to notice repeated product exposure — no hidden browsing surveillance."
+      },
+      "voice": {
+        "title": "Multilingual Voice Companion",
+        "description": "Listen to concise findings and reminders in English, Telugu, or Hindi to support first-time and low-literacy users."
+      },
+      "mobile": {
+        "title": "Mobile accessible",
+        "description": "Responsive down to 360px widths with keyboard navigation, readable contrast, and calm 3G-friendly layouts."
+      },
+      "voiceLangs": "en-IN · te-IN · hi-IN",
+      "mobileTag": "360px ready · WCAG AA focus"
+    },
+    "cta": {
+      "title": "Ready to examine your next ad with evidence?",
+      "subtitle": "Sign in or create an account to launch the Investigation workspace.",
+      "signUp": "Create Account",
+      "login": "Login"
+    }
+  },
+  "footer": {
+    "projectTitle": "Project",
+    "projectBody": "UNLOOP is an evidence-driven consumer influence intelligence platform created by Team Nymos.",
+    "privacyTitle": "Privacy",
+    "privacyBody": "Only advertisements you voluntarily submit or log are processed. No hidden browsing surveillance.",
+    "disclaimerTitle": "Disclaimer",
+    "disclaimerBody": "UNLOOP provides informational insights, not purchase recommendations. Final decisions always belong to the consumer.",
+    "copyright": "© 2026 UNLOOP — Team Nymos. All rights reserved."
+  },
+  "auth": {
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Sign in to access your UNLOOP investigation workspace.",
+    "signupTitle": "Create your account",
+    "signupSubtitle": "Start investigating digital advertisements with calm, traceable evidence.",
+    "fullName": "Full name",
+    "fullNamePlaceholder": "Enter your full name",
+    "email": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "confirmPassword": "Confirm password",
+    "confirmPasswordPlaceholder": "Re-enter your password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "loginButton": "Login",
+    "loggingIn": "Signing in…",
+    "signupButton": "Create Account",
+    "creatingAccount": "Creating account…",
+    "forgotPassword": "Forgot password?",
+    "forgotPasswordTitle": "Reset password",
+    "forgotPasswordDescription": "Enter your account email. When the authentication backend is connected, you will receive a password reset link.",
+    "forgotPasswordSubmit": "Request reset link",
+    "forgotPasswordCancel": "Cancel",
+    "forgotPasswordUnavailable": "Password reset is not connected to a backend service yet. Please coordinate with the backend team.",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "signUpLink": "Sign Up",
+    "loginLink": "Login",
+    "roleNote": "User and Admin roles are assigned securely by the backend. Public registration always creates a standard user account.",
+    "privacyConsent": "I agree to process only advertisements I voluntarily submit or log, with no hidden browsing surveillance.",
+    "strengthLabel": "Password strength",
+    "strength": {
+      "empty": "Use 8+ characters with letters, numbers, and a symbol.",
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong"
+    },
+    "validation": {
+      "fullNameRequired": "Please enter your full name.",
+      "emailRequired": "Please enter your email address.",
+      "emailInvalid": "Please enter a valid email address.",
+      "passwordRequired": "Please enter your password.",
+      "passwordMin": "Password must be at least 8 characters.",
+      "passwordMismatch": "Passwords do not match.",
+      "consentRequired": "Please accept the privacy consent to create an account."
+    },
+    "demo": {
+      "title": "Backend not connected — Preview mode available",
+      "description": "VITE_API_BASE_URL is not configured yet. You can preview the Welcome animation and workspace as a standard demo user (never Admin).",
+      "button": "Continue in Demo Mode"
+    }
+  },
+  "welcome": {
+    "canvasLabel": "Animated pixel reconstruction of the original UNLOOP logo",
+    "skip": "Skip Animation",
+    "tagline": "Break the Algorithm Loop. Reclaim Your Choice.",
+    "subtitle": "Your evidence-driven consumer investigation workspace is ready.",
+    "startInvestigation": "Start Investigation",
+    "replay": "Replay animation"
+  },
+  "workspace": {
+    "mainNavLabel": "Workspace modules",
+    "activeInvestigationReady": "Active investigation loaded",
+    "notifications": "Notifications",
+    "noNotifications": "No alerts right now.",
+    "demoNote": "Illustrative sample only — never a real product verification.",
+    "nav": {
+      "investigation": "Investigation",
+      "evidence": "Evidence Lookup",
+      "psychology": "Psychological Behaviour",
+      "emotional": "Emotional Appeal",
+      "diary": "Influence Diary",
+      "activity": "My Activity",
+      "reports": "Saved Reports",
+      "dashboard": "Dashboard",
+      "settings": "Settings",
+      "help": "Help & Tutorial",
+      "profile": "My Profile",
+      "logout": "Logout"
+    }
+  },
+  "investigation": {
+    "title": "Start an advertisement investigation",
+    "subtitle": "Submit a screenshot, URL, or promotional text to examine claims, pricing, and persuasion cues.",
+    "tabsLabel": "Advertisement input method",
+    "tabScreenshot": "Screenshot",
+    "tabUrl": "URL",
+    "tabText": "Text",
+    "dropTitle": "Drop an advertisement screenshot here",
+    "dropHint": "Supports PNG, JPG, and JPEG up to 10 MB",
+    "browseButton": "Browse files",
+    "removeImage": "Remove",
+    "replaceImage": "Replace",
+    "ocrReady": "Ready for OCR extraction on submission",
+    "urlLabel": "Product or advertisement URL",
+    "urlPlaceholder": "https://example.com/product-offer",
+    "urlStatusNote": "When connected, URL fetching runs safely on the backend (SSRF-protected).",
+    "textLabel": "Promotional text",
+    "textPlaceholder": "Paste the advertisement copy, headline, or discount message here…",
+    "charCount": "{{count}} characters",
+    "clearButton": "Clear",
+    "scanButton": "Scan & Investigate",
+    "scanning": "Investigating…",
+    "newScan": "New Investigation",
+    "validation": {
+      "imageType": "Please upload a PNG, JPG, or JPEG image.",
+      "imageSize": "Image must be 10 MB or smaller.",
+      "imageRequired": "Please upload a screenshot before scanning.",
+      "urlRequired": "Please enter a product or advertisement URL.",
+      "urlInvalid": "Please enter a valid http:// or https:// URL.",
+      "textRequired": "Please paste advertisement text before scanning."
+    },
+    "backendUnavailableTitle": "Live analysis backend is not connected yet",
+    "backendUnavailableBody": "Set VITE_API_BASE_URL to scan real screenshots, URLs, or text. To explore the workflow honestly right now, load one of the clearly labelled Demo Mode samples below.",
+    "demoSamplesTitle": "Demo Mode Samples (Not Live Analysis)",
+    "demoSkincare": "Skincare Ad Screenshot",
+    "demoBuy2Get2": "Buy 2 Get 2 Offer",
+    "stagesTitle": "Processing investigation",
+    "stages": {
+      "extract": "Extracting content",
+      "context": "Understanding context",
+      "claims": "Identifying claims",
+      "persuasion": "Detecting persuasion techniques",
+      "prepare": "Preparing results"
+    },
+    "results": {
+      "originalAd": "Original advertisement",
+      "extractedText": "Extracted OCR / source text",
+      "triggerLegend": "Highlighted phrases mark detected persuasion triggers.",
+      "productName": "Product",
+      "category": "Category",
+      "brand": "Brand",
+      "unknownBrand": "Not identified",
+      "context": "Advertisement context",
+      "intent": "Advertising intent",
+      "pricingTitle": "Offer & pricing",
+      "originalPrice": "Original price",
+      "advertisedPrice": "Advertised price",
+      "discount": "Advertised discount",
+      "persuasionCount": "Persuasion cues detected",
+      "influenceScore": "Preliminary influence score",
+      "claimsTitle": "Extracted product claims",
+      "noClaims": "No explicit product claims detected.",
+      "openEvidence": "Evidence Lookup",
+      "openPsychology": "Psychological Behaviour",
+      "openEmotional": "Emotional Appeal",
+      "viewFinalReport": "View Final Report"
+    }
+  },
+  "evidence": {
+    "noActiveTitle": "No active investigation selected",
+    "noActiveBody": "Scan an advertisement or load a Demo Mode sample in Investigation first to inspect claims, pricing, and licence records.",
+    "goToInvestigation": "Go to Investigation",
+    "title": "Evidence Lookup",
+    "subtitle": "Assess product claims against traceable sources, price history, licence records, and consumer feedback.",
+    "categories": {
+      "supported": "Supported by evidence",
+      "verify": "Needs verification",
+      "misleading": "Likely misleading"
+    },
+    "noEvidenceNote": "No evidence found. Missing evidence does not automatically mean a claim is false.",
+    "sourceLabel": "Source",
+    "issuingOrg": "Issuing organisation",
+    "relevantDate": "Date",
+    "supportingEvidence": "Supporting evidence",
+    "contradictingEvidence": "Contradicting evidence",
+    "trustedSourcesHint": "Supports traceable rulings and records such as FSSAI, CDSCO, and ASCI.",
+    "emptyCategory": "No claims in this category for the current investigation.",
+    "barcodeTitle": "Barcode & licence information",
+    "barcodeLabel": "Barcode",
+    "licenceUnavailable": "No barcode or regulatory licence number extracted for this investigation yet. Optional front/back product photos can help when connected to the backend.",
+    "priceTitle": "Offer & price investigation",
+    "priceUnavailable": "At least 7 days of historical listing prices are not available for this item yet. Fake-discount indicators are only shown when supported by real price data.",
+    "fakeDiscountNote": "Compare the advertised price against verified historical lows before treating the percentage off as a genuine saving.",
+    "reviewsTitle": "Consumer review analysis",
+    "reviewsDisclaimer": "Reviews reflect consumer feedback only — they are supporting context, not definitive scientific evidence.",
+    "reviewsUnavailable": "No verified review dataset is connected for this product. UNLOOP never fabricates reviews or sentiment scores.",
+    "reviewCount": "{{count}} reviews",
+    "positive": "Positive",
+    "neutral": "Neutral",
+    "negative": "Negative"
+  },
+  "psychology": {
+    "noActiveTitle": "No active investigation selected",
+    "noActiveBody": "Run an investigation or load a Demo Mode sample first to inspect its Psychological Influence ID.",
+    "title": "Psychological Behaviour",
+    "subtitle": "Inspect the persuasive techniques identified in the advertisement text and cues.",
+    "scoreTitle": "Psychological Influence ID",
+    "scoreDisclaimer": "This score reflects persuasive characteristics of the advertisement only. It is not a diagnosis of your psychological state or a probability of fraud.",
+    "scoreBands": {
+      "low": "Lower persuasive intensity detected.",
+      "moderate": "Moderate persuasive framing present — take time to verify key claims.",
+      "high": "High persuasive pressure detected — consider pausing before deciding."
+    },
+    "contributingTitle": "Detected persuasion cues",
+    "cardsTitle": "Persuasion techniques",
+    "statusDetected": "Detected",
+    "statusNotDetected": "Not detected",
+    "triggerEvidence": "Triggering words / evidence",
+    "confidenceLabel": "Backend confidence",
+    "noConfidence": "Confidence value not provided by current source.",
+    "expandHint": "Click a technique card to expand evidence.",
+    "techniques": {
+      "urgency": "Urgency",
+      "scarcity": "Scarcity",
+      "fomo": "Fear of Missing Out (FOMO)",
+      "social_proof": "Social Proof",
+      "emotional_appeal": "Emotional Appeal",
+      "fake_discount": "Fake Discount"
+    }
+  },
+  "emotional": {
+    "noActiveTitle": "No active investigation selected",
+    "noActiveBody": "Run an investigation or load a Demo Mode sample first to review emotional marketing cues.",
+    "title": "Emotional Appeal",
+    "subtitle": "See how the advertisement frames emotions to encourage action — without diagnosing how you feel.",
+    "audioLocationHint": "Listen to the English, Telugu, or Hindi voice summary inside Emotional Appeal.",
+    "openAudioCta": "Open Emotional Appeal & Audio",
+    "disclaimer": "UNLOOP describes persuasive framing in the advertisement. It does not diagnose or infer your actual emotions.",
+    "breakdownTitle": "Emotional appeal breakdown",
+    "cuesTitle": "Detected emotional cues",
+    "noCues": "No explicit emotional appeal cues detected in this investigation.",
+    "triggerPhrase": "Triggering phrase",
+    "checklistTitle": "Optional reflection checklist",
+    "checklist": {
+      "need": "Do I actually need this product?",
+      "verified": "Have I verified its claims?",
+      "prices": "Have I compared prices?",
+      "withoutOffer": "Would I purchase it without the offer?"
+    },
+    "categories": {
+      "fear": "Fear",
+      "insecurity": "Insecurity",
+      "aspiration": "Aspiration",
+      "happiness": "Happiness",
+      "confidence": "Confidence",
+      "belonging": "Belonging",
+      "guilt": "Guilt",
+      "fomo": "Fear of missing out"
+    }
+  },
+  "voiceCompanion": {
+    "title": "Voice Companion",
+    "subtitle": "Read or listen to the backend summary in English, Telugu, or Hindi.",
+    "selectLanguage": "Select voice language",
+    "play": "Play",
+    "listen": "Play",
+    "pause": "Pause",
+    "resume": "Resume",
+    "replay": "Replay",
+    "stop": "Stop",
+    "statusReady": "Ready to play",
+    "statusSpeaking": "Playing audio…",
+    "statusPaused": "Playback paused",
+    "statusEnded": "Playback finished",
+    "statusVoiceMissing": "Audio voice unavailable for {{lang}}",
+    "neuralAudioBadge": "Neural audio ({{lang}})",
+    "noMessageAvailable": "No voice message was provided by the backend for this investigation.",
+    "localeFallbackNotice": "Showing the backend message in {{shown}} because a {{requested}} translation was not returned.",
+    "voiceUnavailable": "A {{lang}} voice is unavailable in this browser. The translated message is shown above so you can read it anytime.",
+    "installVoiceTip": "Tip: Microsoft Edge includes natural online {{lang}} voices, Android Chrome supports Indian languages, or install the speech pack in Windows Settings → Time & language → Speech.",
+    "playbackError": "Audio playback could not start for {{lang}} in this browser. You can still read the message above.",
+    "unsupported": "Browser Speech Synthesis is not supported here. The translated message is shown above."
+  },
+  "opportunityCost": {
+    "title": "Opportunity-cost calculator",
+    "subtitle": "Optional neutral context: compare the advertised price against your hourly earnings or monthly budget.",
+    "priceLabel": "Item price (₹)",
+    "hourlyLabel": "Your hourly earnings (₹, optional)",
+    "budgetLabel": "Monthly flexible budget (₹, optional)",
+    "hoursResult": "≈ {{hours}} hours of earnings",
+    "budgetResult": "≈ {{pct}}% of flexible budget",
+    "note": "Entered values stay in your browser. UNLOOP does not advise buying or avoiding any item."
+  },
+  "quickCheck": {
+    "openButton": "Quick Check & Pause Modal",
+    "title": "Pause Before You Buy — Quick Check",
+    "close": "Close"
+  },
+  "diary": {
+    "title": "Influence Diary",
+    "subtitle": "Track repeated advertisement exposure across items you voluntarily log.",
+    "privacyNote": "Only advertisements you manually log or submit are recorded. UNLOOP never performs hidden browsing surveillance.",
+    "logActive": "Log active investigation",
+    "manualToggle": "Log an ad manually",
+    "productName": "Product name",
+    "category": "Category",
+    "scoreOptional": "Influence score (0–100, optional)",
+    "notes": "Notes (optional)",
+    "addEntry": "Add to diary",
+    "filterCategory": "All categories",
+    "filterDate": "Date filter",
+    "allDates": "All dates",
+    "last7Days": "Last 7 days",
+    "last30Days": "Last 30 days",
+    "repeatAlert": "Repeated exposure detected: {{count}} appearances",
+    "emptyTitle": "Your Influence Diary is empty",
+    "emptyBody": "Log an advertisement manually or save an active investigation to begin spotting repeated exposure patterns.",
+    "deleteEntry": "Delete entry",
+    "clearAll": "Clear all",
+    "confirmClear": "Remove all diary entries stored in this browser?",
+    "exposuresCount": "{{count}} logged exposure(s)"
+  },
+  "activity": {
+    "title": "My Activity",
+    "subtitle": "Personal influence patterns compiled strictly from your saved investigations and diary entries.",
+    "weekly": "Weekly",
+    "monthly": "Monthly",
+    "totalInvestigations": "Total investigations",
+    "highInfluence": "High-influence ads (>70)",
+    "repeatedExposures": "Repeated exposures",
+    "topTechniques": "Most frequent persuasion techniques",
+    "categoryDist": "Product category distribution",
+    "weeklyTrend": "Influence score trend",
+    "frequentProducts": "Most frequently encountered products",
+    "history": "Logged activity history",
+    "emptyTitle": "No activity recorded yet",
+    "emptyBody": "Once you save investigations or log ads in your Influence Diary, real charts and summaries will appear here."
+  },
+  "reports": {
+    "title": "Saved Reports",
+    "subtitle": "Search, view, print, export, or share your saved consumer investigation reports.",
+    "activeBannerTitle": "Active investigation ready",
+    "activeBannerBody": "Open the Complete Investigation Report before saving it to your list.",
+    "viewFinalReport": "View Final Report",
+    "searchPlaceholder": "Search by product or category…",
+    "emptyTitle": "No saved reports yet",
+    "emptyBody": "Investigate an advertisement and save its report to access it anytime.",
+    "view": "View report",
+    "save": "Save Report",
+    "saved": "Saved",
+    "downloadPdf": "Download PDF",
+    "exportImage": "Export Image",
+    "share": "Share",
+    "shareCopied": "Report summary copied to clipboard.",
+    "delete": "Delete",
+    "confirmDelete": "Delete this saved report permanently?",
+    "reportHeading": "Complete Investigation Report",
+    "decisionGuidanceTitle": "Neutral decision guidance",
+    "decisionGuidanceBody": "Verify unconfirmed claims with official sources, compare recent price history, and decide whether the product meets an existing need without deadline pressure.",
+    "backToReports": "Back to Saved Reports",
+    "notFoundTitle": "Report not found",
+    "notFoundBody": "This report may have been deleted or no active investigation is loaded."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "A concise summary of your UNLOOP activity and awareness cues.",
+    "totalInvestigations": "Total investigations",
+    "highInfluence": "High-influence ads",
+    "repeatedExposures": "Repeated exposures",
+    "savedReports": "Saved reports",
+    "quickStart": "Start New Investigation",
+    "recentTitle": "Recent investigations",
+    "recentEmpty": "No investigations saved yet. Start your first investigation to see real activity here.",
+    "alertsTitle": "Repeated exposure alerts",
+    "alertsEmpty": "No repeated product exposure alerts yet.",
+    "weeklyOverview": "Weekly influence overview",
+    "awarenessTipTitle": "Awareness tip",
+    "awarenessTipBody": "When an offer highlights a short countdown or crossed-out reference price, pause to check price history and product labels separately."
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage language, accessibility, voice playback, and local privacy preferences.",
+    "languageLabel": "Display language",
+    "languageDesc": "Applies immediately across navigation, explanations, reports, and voice playback.",
+    "reducedMotionLabel": "Reduced motion",
+    "reducedMotionDesc": "Skips the Welcome pixel reconstruction and tones down transitions.",
+    "demoModeLabel": "Demo Mode indicator",
+    "demoModeDesc": "Explicitly separates illustrative samples from live backend analysis.",
+    "privacyTitle": "Privacy controls",
+    "clearLocalDiary": "Clear local Influence Diary",
+    "clearedMessage": "Local diary entries cleared."
+  },
+  "help": {
+    "title": "Help & Tutorial",
+    "subtitle": "A replayable 5-step guide to investigating advertisements with UNLOOP.",
+    "stepCounter": "Step {{current}} of {{total}}",
+    "prev": "Previous",
+    "next": "Next",
+    "replay": "Replay tutorial",
+    "steps": {
+      "submit": {
+        "title": "Submit an advertisement",
+        "description": "Upload a screenshot, paste a product URL, or copy promotional text inside Investigation."
+      },
+      "claims": {
+        "title": "Understand extracted claims",
+        "description": "Review product details, advertised prices, discounts, and highlighted trigger words."
+      },
+      "cues": {
+        "title": "Explore persuasion and emotional cues",
+        "description": "Inspect the Psychological Influence ID, six persuasion cards, and emotional framing."
+      },
+      "verify": {
+        "title": "Verify evidence",
+        "description": "Check supported, needs-verification, and likely-misleading claims plus price and review context."
+      },
+      "report": {
+        "title": "Review and save the report",
+        "description": "Open the Complete Investigation Report to print PDF, export PNG, share, or listen by voice."
+      }
+    }
+  },
+  "profile": {
+    "title": "My Profile",
+    "subtitle": "Account identity and role assigned by the authentication backend.",
+    "nameLabel": "Full name",
+    "emailLabel": "Email address",
+    "roleLabel": "Account role",
+    "roleHint": "Roles are determined strictly by the backend and cannot be changed from the browser."
+  },
+  "admin": {
+    "title": "Admin Portal",
+    "navOverview": "System Overview",
+    "navEvaluation": "Model Evaluation",
+    "navAudit": "Audit Logs",
+    "navPerformance": "System Performance",
+    "backToApp": "Back to Workspace",
+    "notConnectedTitle": "Admin telemetry backend not connected",
+    "notConnectedBody": "UNLOOP never fabricates model accuracy, macro-F1 scores, audit logs, or system metrics. Connect VITE_API_BASE_URL to display live verified telemetry.",
+    "datasetReqTitle": "Evaluation requirements (R2)",
+    "datasetReq1": "Minimum 200 labelled Indian advertisements",
+    "datasetReq2": "20% held-out test set split",
+    "datasetReq3": "Target macro-F1 ≥ 0.75 (measured on held-out set)",
+    "datasetReq4": "Precision, recall, per-technique metrics & confusion matrix",
+    "awaitingData": "Awaiting live backend data",
+    "auditPrivacyNote": "Audit logs omit passwords, API keys, screenshots, and unnecessary personal data.",
+    "perfTarget": "Report generation target: < 5 seconds",
+    "searchAudit": "Search user ID or action…"
+  },
+  "hybrid": {
+    "optionalPhotosTitle": "Optional front & back product photos",
+    "optionalPhotosHint": "Helps read ingredient lists, barcode, MRP, and regulatory licence numbers (PNG/JPG/JPEG, max 10 MB each).",
+    "frontPhoto": "Front product photo",
+    "backPhoto": "Back product photo",
+    "addPhoto": "Add photo",
+    "partialBannerTitle": "Partial results — some pipeline stages are unavailable",
+    "partialBannerBody": "UNLOOP displays only what each stage returned and never fills missing evidence with guesses.",
+    "pipelineLabels": {
+      "ocr": "OCR Extraction",
+      "mlPersuasion": "ML Persuasion",
+      "ragEvidence": "RAG Evidence",
+      "llmSummary": "LLM Synthesis"
+    },
+    "stageStates": {
+      "complete": "Complete",
+      "partial": "Partial",
+      "unavailable": "Unavailable",
+      "failed": "Failed"
+    },
+    "separateScoreTitle": "Influence Score (persuasion only)",
+    "separateScoreHint": "Measures persuasive wording in the ad — NOT truth, safety, or genuine/fake status.",
+    "separateEvidenceTitle": "Evidence Status (claim-wise)",
+    "separateEvidenceHint": "Counts per verification status. UNLOOP does not assign a universal genuine/fake verdict.",
+    "observedVsVerifiedTitle": "Observed vs. independently verified",
+    "observedTitle": "Observed in the advertisement",
+    "observedEmpty": "No direct ad observations recorded.",
+    "verifiedTitle": "Independently verified (external sources)",
+    "verifiedEmpty": "No claims have been independently verified yet. Unverified does not mean false.",
+    "missingEvidenceTitle": "Missing evidence & optional additional inputs",
+    "requestedInputsLabel": "Optional inputs that could improve this investigation:",
+    "addRequestedPhotos": "Add front/back photos",
+    "showCitations": "Show citations & evidence",
+    "hideCitations": "Hide citations",
+    "noCitationRetrieved": "No external source citation retrieved for this claim.",
+    "apiErrorTitle": "Investigation API request failed",
+    "retryPreserved": "Retry scan (input preserved)",
+    "logToDiary": "Log to Diary",
+    "loggedToDiary": "Logged to Diary",
+    "exportPng": "Export PNG",
+    "downloadPdf": "Print / PDF",
+    "neutralReminder": "Informational findings only — no universal genuine or fake verdict is displayed."
+  },
+  "landing": {
+    "heroTitle": "Understand the persuasion behind every promotion.",
+    "heroTagline": "Think before you click. Understand what influences your decisions.",
+    "login": "Log in",
+    "signUp": "Sign up",
+    "journeyEyebrow": "THE UNLOOP JOURNEY",
+    "journeyTitleLine1": "Every ad has a story.",
+    "journeyTitleLine2": "Discover what's behind it.",
+    "steps": {
+      "understand": {
+        "title": "Understand",
+        "description": "Decode the advertisement.",
+        "details": "Context · Claims · Offers"
+      },
+      "investigate": {
+        "title": "Investigate",
+        "description": "Look beyond the promises.",
+        "details": "Evidence · Price · Reviews"
+      },
+      "connect": {
+        "title": "Connect",
+        "description": "Recognise influence patterns.",
+        "details": "Emotions · Repeated exposure"
+      },
+      "decide": {
+        "title": "Decide",
+        "description": "Take back your choice.",
+        "details": "Awareness · Reflection"
+      }
+    },
+    "closingTitle": "Less pressure. More clarity.",
+    "closingBody": "The algorithm may influence what you see. The decision remains yours.",
+    "footerTagline": "Break the Algorithm Loop. Reclaim Your Choice.",
+    "explore": "Explore",
+    "aboutLink": "About UNLOOP",
+    "howItWorksLink": "How It Works",
+    "legal": "Legal",
+    "designedBy": "DESIGNED & DEVELOPED BY",
+    "hackathon": "HackWithAditya 2026",
+    "duration": "48-Hour Hackathon",
+    "closeDialog": "Close dialog",
+    "legalItems": {
+      "privacy": {
+        "title": "Privacy Policy",
+        "body": "UNLOOP is designed to support consumer awareness. Please review the privacy practices and data handling information provided by the project before submitting personal information."
+      },
+      "terms": {
+        "title": "Terms of Use",
+        "body": "UNLOOP is an informational tool. By using it, you acknowledge that its findings may be incomplete and that you remain responsible for your decisions."
+      },
+      "disclaimer": {
+        "title": "Disclaimer",
+        "body": "UNLOOP provides AI-assisted informational analysis to support consumer awareness and informed decision-making. Its findings may be incomplete and should not be considered definitive proof of fraud or professional advice. Users are encouraged to independently verify information before making purchasing decisions."
+      }
+    }
+  }
+}
