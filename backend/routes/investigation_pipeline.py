@@ -27,7 +27,9 @@ from backend.security.dependencies import get_current_user
 
 router = APIRouter(prefix="/investigations", tags=["Investigation pipeline"])
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
-MAX_PAGE_BYTES = 1_000_000
+# Modern product pages often embed structured product/review data in HTML.
+# Keep retrieval bounded, but allow ordinary storefront pages through.
+MAX_PAGE_BYTES = 4_000_000
 
 
 class _PageText(HTMLParser):
