@@ -11,5 +11,7 @@ export interface AuthUser {
 
 export interface AuthSession {
   user: AuthUser;
+  /** Short lived backend bearer token used for authenticated API requests. */
+  accessToken?: string;
   expiresAt?: string;
 }

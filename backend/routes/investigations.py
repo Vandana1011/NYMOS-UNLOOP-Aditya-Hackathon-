@@ -14,12 +14,13 @@ router = APIRouter(
 
 
 def convert_row(row):
+    claim_text = row[4].read() if hasattr(row[4], "read") else row[4]
     return {
         "investigation_id": row[0],
         "user_id": row[1],
         "product_name": row[2],
         "product_url": row[3],
-        "claim_text": row[4].read() if row[4] is not None else None,
+        "claim_text": claim_text,
         "status": row[5],
         "created_at": row[6]
     }

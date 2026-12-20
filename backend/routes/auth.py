@@ -1,4 +1,5 @@
 import oracledb
+import sqlite3
 
 from fastapi import APIRouter, HTTPException, status
 
@@ -59,7 +60,7 @@ def register_user(user: UserCreate):
             "is_active": bool(row[4])
         }
 
-    except oracledb.IntegrityError:
+    except (oracledb.IntegrityError, sqlite3.IntegrityError):
         connection.rollback()
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -121,3 +122,11 @@ def login_user(user: UserLogin):
     finally:
         cursor.close()
         connection.close()
+
+
+@router.post("/forgot-password")
+def forgot_password_unavailable():
+    raise HTTPException(
+        status_code=status.HTTP_501_NOT_IMPLEMENTED,
+        detail="Password recovery is not configured for this deployment.",
+    )

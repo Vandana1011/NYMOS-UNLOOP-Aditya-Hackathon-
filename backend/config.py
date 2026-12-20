@@ -14,6 +14,11 @@ load_dotenv(BASE_DIR / ".env")
 class Settings:
     APP_NAME: str = os.getenv("APP_NAME", "UNLOOP")
     DEBUG: bool = os.getenv("DEBUG", "False").lower() == "true"
+    CORS_ORIGINS: list[str] = [
+        origin.strip()
+        for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
+        if origin.strip()
+    ]
 
     SECRET_KEY: str = os.getenv("SECRET_KEY", "")
 

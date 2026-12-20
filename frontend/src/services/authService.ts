@@ -13,6 +13,32 @@ export interface RegisterPayload {
   privacyConsent: boolean;
 }
 
+interface BackendUser {
+  user_id: number;
+  email: string;
+  username: string;
+  created_at?: string;
+}
+
+interface BackendLoginResponse {
+  access_token: string;
+  token_type: "bearer";
+  user: BackendUser;
+}
+
+function toSession(response: BackendLoginResponse): AuthSession {
+  return {
+    accessToken: response.access_token,
+    user: {
+      id: String(response.user.user_id),
+      fullName: response.user.username,
+      email: response.user.email,
+      role: "user",
+      createdAt: response.user.created_at,
+    },
+  };
+}
+
 /**
  * Auth API adapter (ADR-017).
  * Exact endpoint paths are placeholders pending backend contract freeze.
@@ -30,27 +56,28 @@ export function isAuthBackendReady(): boolean {
 }
 
 export async function loginRequest(payload: LoginPayload): Promise<AuthSession> {
-  return apiRequest<AuthSession>(AUTH_ENDPOINTS.login, {
+  const response = await apiRequest<BackendLoginResponse>(AUTH_ENDPOINTS.login, {
     method: "POST",
     body: JSON.stringify(payload),
   });
+  return toSession(response);
 }
 
 export async function registerRequest(payload: RegisterPayload): Promise<AuthSession> {
-  return apiRequest<AuthSession>(AUTH_ENDPOINTS.register, {
+  await apiRequest<BackendUser>(AUTH_ENDPOINTS.register, {
     method: "POST",
     body: JSON.stringify({
-      fullName: payload.fullName,
+      username: payload.fullName.trim(),
       email: payload.email,
       password: payload.password,
-      privacyConsent: payload.privacyConsent,
     }),
   });
+  return loginRequest({ email: payload.email, password: payload.password });
 }
 
 export async function logoutRequest(): Promise<void> {
-  if (!isBackendConfigured()) return;
-  await apiRequest<void>(AUTH_ENDPOINTS.logout, { method: "POST" });
+  // The backend uses stateless, short-lived JWTs and has no revocation store.
+  // AuthContext clears the browser's token when the user signs out.
 }
 
 export async function forgotPasswordRequest(email: string): Promise<{ message: string }> {

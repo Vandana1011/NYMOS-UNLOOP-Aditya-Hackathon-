@@ -35,6 +35,8 @@ export async function apiRequest<T>(
   const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
 
   const headers = new Headers(options.headers);
+  const accessToken = sessionStorage.getItem("unloop.accessToken");
+  if (accessToken) headers.set("Authorization", `Bearer ${accessToken}`);
   const isFormData = options.body instanceof FormData;
   if (!isFormData && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
@@ -79,8 +81,8 @@ export async function apiRequest<T>(
     if (!response.ok) {
       let detail = `Request failed (${response.status}).`;
       try {
-        const body = (await response.json()) as { message?: string; error?: string };
-        detail = body.message || body.error || detail;
+        const body = (await response.json()) as { message?: string; error?: string; detail?: string };
+        detail = body.message || body.error || body.detail || detail;
       } catch {
         // Keep generic message when response body is not JSON.
       }

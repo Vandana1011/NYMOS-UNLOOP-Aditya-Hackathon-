@@ -2,9 +2,7 @@ import { apiRequest, isBackendConfigured } from "@/services/apiClient";
 import type { InvestigationResult } from "@/types/investigation";
 
 /**
- * Hybrid ML + LLM + RAG Investigation API adapter (ADR-017, ADR-021).
- * Endpoints are placeholders pending final backend contract freeze.
- * URL fetching MUST be performed SSRF-safely on the backend.
+ * Adapter for the backend's OCR, URL extraction, and persuasion analysis routes.
  */
 const INVESTIGATION_ENDPOINTS = {
   screenshot: "/investigations/screenshot",

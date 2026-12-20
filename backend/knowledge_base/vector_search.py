@@ -1,8 +1,6 @@
 
 import json
 
-from sentence_transformers import SentenceTransformer
-
 from backend.database import get_connection
 
 
@@ -24,6 +22,12 @@ def get_embedding_model():
     global _model
 
     if _model is None:
+        try:
+            from sentence_transformers import SentenceTransformer
+        except ImportError as error:
+            raise RuntimeError(
+                "Vector evidence search requires sentence-transformers."
+            ) from error
         _model = SentenceTransformer(MODEL_NAME)
 
     return _model

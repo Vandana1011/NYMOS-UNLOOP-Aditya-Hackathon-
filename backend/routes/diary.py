@@ -13,11 +13,12 @@ router = APIRouter(
 
 
 def convert_row(row):
+    description = row[3].read() if hasattr(row[3], "read") else row[3]
     return {
         "diary_id": row[0],
         "user_id": row[1],
         "exposure_type": row[2],
-        "description": row[3].read() if row[3] is not None else None,
+        "description": description,
         "source_url": row[4],
         "recorded_at": row[5]
     }

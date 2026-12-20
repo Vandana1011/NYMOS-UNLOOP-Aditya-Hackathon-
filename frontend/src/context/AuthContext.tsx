@@ -13,6 +13,7 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 const WELCOME_SESSION_KEY = "unloop.welcomeSeen";
+const ACCESS_TOKEN_KEY = "unloop.accessToken";
 
 /**
  * AuthContext holds verified session state returned by the backend.
@@ -27,6 +28,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const setSession = useCallback((nextSession: AuthSession | null) => {
     setSessionState(nextSession);
+    if (nextSession?.accessToken) {
+      sessionStorage.setItem(ACCESS_TOKEN_KEY, nextSession.accessToken);
+    } else {
+      sessionStorage.removeItem(ACCESS_TOKEN_KEY);
+    }
     if (nextSession) {
       sessionStorage.removeItem(WELCOME_SESSION_KEY);
       setHasSeenWelcomeThisSession(false);
@@ -40,6 +46,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(() => {
     setSessionState(null);
+    sessionStorage.removeItem(ACCESS_TOKEN_KEY);
     sessionStorage.removeItem(WELCOME_SESSION_KEY);
     setHasSeenWelcomeThisSession(false);
   }, []);
